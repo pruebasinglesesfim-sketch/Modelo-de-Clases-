@@ -1,0 +1,3094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 3: What's Your Size? — EnglishPro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1a1a2e;--ink-light:#3d3d5c;--slate:#5a5a7a;--mist:#9090a8;
+  --cream:#f7f5f0;--parchment:#ede9e0;
+  --accent:#7c3d8e;--accent-warm:#9b52a8;
+  --gold:#c89a2a;--teal:#2a7d7d;--teal-light:#3a9e9e;
+  --correct:#2d7a4f;--wrong:#c84b31;
+  --white:#ffffff;
+  --shadow:0 4px 24px rgba(26,26,46,.10);
+  --shadow-lg:0 12px 48px rgba(26,26,46,.16);
+  --radius:12px;--radius-lg:20px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);font-size:16px;line-height:1.7}
+h1,h2,h3,h4{font-family:'DM Serif Display',serif;line-height:1.2}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:200;background:rgba(247,245,240,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--parchment);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:60px}
+.nav-brand{font-family:'DM Serif Display',serif;font-size:1.2rem;color:var(--accent)}
+.nav-links{display:flex;gap:1.4rem;list-style:none}
+.nav-links a{font-size:.8rem;font-weight:500;color:var(--slate);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--accent)}
+.nav-links a.active-nav{color:var(--accent);font-weight:600}
+.nav-save-btn{background:var(--teal);color:#fff;border:none;border-radius:8px;padding:.35rem 1rem;font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:.4rem;transition:background .2s}
+.nav-save-btn:hover{background:var(--teal-light)}
+.save-dot{width:7px;height:7px;border-radius:50%;background:#7fffd4}
+@media(max-width:700px){.nav-links{display:none}}
+
+/* HERO — Open English style */
+.hero{
+  background:linear-gradient(160deg,#e8f4fd 0%,#d0eaf8 40%,#c4e4f5 100%);
+  color:var(--ink);min-height:600px;
+  display:grid;grid-template-columns:1fr auto 1fr;
+  align-items:center;position:relative;overflow:hidden;
+  padding:0 4vw;gap:0;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 20% 80%,rgba(255,255,255,.55) 0%,transparent 55%),
+    radial-gradient(ellipse at 80% 20%,rgba(100,190,240,.2) 0%,transparent 50%);
+  pointer-events:none;
+}
+/* Left: text column */
+.hero-content{
+  position:relative;z-index:2;
+  padding:3.5rem 2rem 3.5rem 0;
+  max-width:520px;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(255,255,255,.7);border:1px solid rgba(100,170,220,.35);
+  border-radius:100px;padding:.3rem 1rem;font-size:.75rem;font-weight:600;
+  letter-spacing:.5px;margin-bottom:1.25rem;color:#1a6fa3;
+  backdrop-filter:blur(8px);
+}
+.hero h1{
+  font-size:clamp(2rem,3.5vw,3rem);
+  margin-bottom:.85rem;
+  color:#1a3a5c;
+  line-height:1.15;
+}
+.hero h1 em{color:#e8560a;font-style:normal}
+.hero-desc{
+  color:#2a4a6a;font-size:.98rem;max-width:420px;
+  margin-bottom:1.5rem;line-height:1.7;
+}
+.hero-desc strong{color:#1a3a5c}
+.hero-meta{display:flex;flex-wrap:wrap;gap:.6rem}
+.hero-tag{
+  background:rgba(255,255,255,.75);
+  border:1px solid rgba(100,170,220,.3);
+  border-radius:8px;padding:.3rem .75rem;
+  font-size:.78rem;font-weight:500;color:#1a5c8c;
+  backdrop-filter:blur(4px);
+}
+
+/* Center: conversation photo */
+.hero-visual{
+  position:relative;z-index:2;
+  display:flex;align-items:center;justify-content:center;
+  padding:2rem 1rem;align-self:stretch;min-width:300px;
+}
+.hero-convo-wrap{
+  position:relative;border-radius:20px;overflow:hidden;
+  width:100%;max-width:380px;
+  box-shadow:0 12px 40px rgba(20,80,140,.18);
+  border:3px solid rgba(255,255,255,.7);
+}
+.hero-convo-img{
+  width:100%;display:block;
+  max-height:320px;object-fit:cover;object-position:top;
+}
+.hero-convo-badge{
+  position:absolute;
+  background:#fff;border:1.5px solid rgba(100,170,220,.4);
+  border-radius:100px;padding:.28rem .85rem;
+  font-size:.72rem;font-weight:700;color:#1a6fa3;
+  box-shadow:0 2px 8px rgba(0,0,0,.12);
+  white-space:nowrap;
+}
+.hero-convo-badge--left{top:14px;left:12px}
+.hero-convo-badge--right{top:14px;right:12px}
+.hero-convo-label{
+  position:absolute;bottom:0;left:0;right:0;
+  background:linear-gradient(to top,rgba(20,60,120,.75),transparent);
+  color:#fff;text-align:center;font-size:.78rem;font-weight:600;
+  padding:.75rem 1rem .5rem;letter-spacing:.3px;
+}
+
+/* Right: info card */
+.hero-card-wrap{
+  position:relative;z-index:2;
+  padding:3.5rem 0 3.5rem 2rem;
+}
+.hero-info-card{
+  background:rgba(255,255,255,.82);
+  backdrop-filter:blur(16px);
+  border:1px solid rgba(100,170,220,.25);
+  border-radius:20px;
+  padding:1.75rem 1.75rem 1.5rem;
+  box-shadow:0 8px 40px rgba(20,80,140,.12);
+  min-width:280px;max-width:320px;
+}
+.hero-info-card h3{
+  font-family:'DM Serif Display',serif;
+  font-size:1.15rem;color:#1a6fa3;
+  text-align:center;margin-bottom:1.25rem;
+  line-height:1.3;
+}
+.hero-info-card h3 strong{color:#e8560a;display:block;font-size:1.2rem}
+.hero-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin-bottom:1.1rem}
+.hero-stat{
+  background:rgba(230,245,255,.7);
+  border:1px solid rgba(100,170,220,.2);
+  border-radius:10px;padding:.75rem .6rem;
+  text-align:center;
+}
+.hero-stat-num{font-family:'DM Serif Display',serif;font-size:1.4rem;color:#1a3a5c;line-height:1}
+.hero-stat-label{font-size:.68rem;color:#5a7a9a;margin-top:.2rem;font-weight:500}
+.hero-start-btn{
+  width:100%;background:linear-gradient(135deg,#e8560a,#ff6b25);
+  color:#fff;border:none;border-radius:100px;
+  padding:.85rem 1.5rem;
+  font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:700;
+  cursor:pointer;transition:all .2s;
+  box-shadow:0 4px 16px rgba(232,86,10,.35);
+  margin-top:.25rem;
+}
+.hero-start-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(232,86,10,.45)}
+.hero-note{
+  text-align:center;margin-top:.75rem;
+  font-size:.72rem;color:#7a9ab8;
+}
+/* Decorative floating shape */
+.hero-blob{
+  position:absolute;pointer-events:none;
+  border-radius:50%;opacity:.18;
+  animation:blobFloat 6s ease-in-out infinite alternate;
+}
+@keyframes blobFloat{from{transform:translateY(0) scale(1)}to{transform:translateY(-18px) scale(1.04)}}
+.hero-blob-1{width:320px;height:320px;background:#64c8f0;top:-60px;right:30%;z-index:0}
+.hero-blob-2{width:180px;height:180px;background:#8b6df0;bottom:20px;left:5%;z-index:0}
+
+@media(max-width:1000px){
+  .hero{grid-template-columns:1fr 1fr;gap:1rem}
+  .hero-card-wrap{display:none}
+  .hero-visual{min-width:260px}
+}
+@media(max-width:680px){
+  .hero{grid-template-columns:1fr;padding:2rem 1.25rem;min-height:auto}
+  .hero-visual{display:none}
+  .hero-content{padding:2rem 0;max-width:100%}
+}
+
+/* LAYOUT */
+.container{max-width:920px;margin:0 auto;padding:0 1.5rem}
+section.lesson-section{padding:3.5rem 0;border-bottom:1px solid var(--parchment)}
+.section-label{display:inline-flex;align-items:center;gap:.5rem;font-size:.72rem;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent);margin-bottom:.6rem}
+h2.section-title{font-size:clamp(1.5rem,3vw,2rem);color:var(--ink);margin-bottom:.5rem}
+.section-sub{color:var(--slate);font-size:.95rem;margin-bottom:2rem}
+.section-img{width:100%;max-height:260px;object-fit:cover;border-radius:var(--radius-lg);margin-bottom:1.75rem;box-shadow:var(--shadow)}
+
+/* SKILL BAR */
+.skill-bar{background:linear-gradient(90deg,#1a3a5c,#1a5c8c,#1a3a5c);padding:1rem 0}
+.skill-bar-inner{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+.skill-pill{display:flex;align-items:center;gap:.4rem;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:100px;padding:.3rem .9rem;font-size:.78rem;font-weight:500;color:rgba(255,255,255,.9)}
+.skill-dot{width:6px;height:6px;border-radius:50%;background:#64d8f0}
+
+/* OBJECTIVES */
+.objectives-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.objective-card{background:var(--white);border-radius:var(--radius);padding:1.25rem 1.5rem;border-left:4px solid var(--accent);box-shadow:var(--shadow);transition:transform .2s}
+.objective-card:hover{transform:translateY(-2px)}
+.obj-num{font-size:.72rem;font-weight:600;color:var(--accent);letter-spacing:.5px;margin-bottom:.4rem}
+.why-block{background:linear-gradient(135deg,#1a1a2e,#261030);color:#fff;border-radius:var(--radius-lg);padding:2rem 2.5rem;display:flex;gap:1.5rem;align-items:flex-start;box-shadow:var(--shadow-lg);margin-top:1.5rem}
+.why-icon{font-size:2rem;flex-shrink:0;margin-top:.2rem}
+.why-block p{color:rgba(255,255,255,.82);line-height:1.75;font-size:.95rem}
+.why-block strong{color:#d4aaff}
+.warmup-grid{display:grid;gap:1rem}
+.warmup-q{background:var(--white);border-radius:var(--radius);padding:1.25rem 1.5rem;border:1px solid var(--parchment);display:flex;gap:1rem;align-items:flex-start;box-shadow:0 2px 8px rgba(26,26,46,.06)}
+.q-num{font-family:'DM Serif Display',serif;font-size:1.8rem;color:var(--parchment);line-height:1;flex-shrink:0;min-width:2rem}
+.quick-think{background:linear-gradient(135deg,#7c3d8e,#9b52a8);border-radius:var(--radius);padding:1.5rem 2rem;color:#fff;margin-top:1.5rem}
+.qt-label{font-size:.72rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;opacity:.8;margin-bottom:.4rem}
+
+/* VOCAB TABS */
+.vtab{background:var(--white);border:2px solid var(--parchment);border-radius:100px;padding:.4rem 1rem;font-family:'DM Sans',sans-serif;font-size:.8rem;font-weight:600;color:var(--slate);cursor:pointer;transition:all .18s}
+.vtab:hover{border-color:var(--accent);color:var(--accent)}
+.vtab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.vtab-panel{animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.1rem;margin-bottom:1.5rem}
+.vocab-card{background:var(--white);border-radius:var(--radius);border:1px solid var(--parchment);box-shadow:0 2px 8px rgba(26,26,46,.06);transition:box-shadow .2s,transform .2s;overflow:hidden;display:flex;flex-direction:column}
+.vocab-card:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+.vocab-card-img{width:100%;height:160px;object-fit:cover;display:block;border-bottom:1px solid var(--parchment);background:var(--parchment)}
+.vocab-card-img.loading{background:linear-gradient(90deg,var(--parchment) 25%,var(--cream) 50%,var(--parchment) 75%);background-size:200% 100%;animation:shimmer 1.5s infinite}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.vocab-card-body{padding:1.1rem 1.1rem 1rem}
+.vocab-word{font-family:'DM Serif Display',serif;font-size:1.15rem;color:var(--ink)}
+.vocab-pos{font-size:.72rem;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.5px;margin:.2rem 0}
+.vocab-def{font-size:.88rem;color:var(--slate);margin-bottom:.5rem}
+.vocab-ex{font-size:.85rem;color:var(--ink-light);font-style:italic;background:var(--cream);border-radius:6px;padding:.4rem .7rem}
+
+/* GRAMMAR */
+.grammar-box{background:var(--white);border-radius:var(--radius-lg);padding:2rem;box-shadow:var(--shadow);margin-bottom:1.5rem}
+.grammar-box h3{font-size:1.1rem;color:var(--ink);margin-bottom:1rem}
+.grammar-rule{background:var(--cream);border-radius:8px;padding:1rem 1.25rem;margin-bottom:.75rem;border-left:3px solid var(--accent)}
+.rule-label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--accent);margin-bottom:.3rem}
+.pattern{font-family:'DM Serif Display',serif;font-size:1rem;color:var(--ink);margin-bottom:.25rem}
+.example{font-size:.88rem;color:var(--slate);font-style:italic}
+.grammar-table{width:100%;border-collapse:collapse;margin-bottom:1rem;font-size:.9rem}
+.grammar-table th{background:var(--ink);color:#fff;padding:.6rem 1rem;text-align:left;font-weight:500;font-size:.82rem}
+.grammar-table td{padding:.6rem 1rem;border-bottom:1px solid var(--parchment);color:var(--ink-light)}
+.grammar-table tr:hover td{background:var(--cream)}
+
+/* QUIZ */
+.quiz-wrap{display:grid;gap:1.5rem}
+.quiz-item{background:var(--white);border-radius:var(--radius);padding:1.5rem;border:1px solid var(--parchment);box-shadow:0 2px 8px rgba(26,26,46,.06)}
+.quiz-q{font-weight:600;color:var(--ink);margin-bottom:1rem;font-size:.95rem}
+.quiz-options{display:flex;flex-direction:column;gap:.5rem}
+.quiz-btn{background:var(--cream);border:2px solid var(--parchment);border-radius:8px;padding:.65rem 1rem;text-align:left;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.9rem;color:var(--ink);transition:all .15s}
+.quiz-btn:hover:not(:disabled){border-color:var(--accent);background:rgba(124,61,142,.06)}
+.quiz-btn.correct{background:rgba(45,122,79,.1);border-color:var(--correct);color:var(--correct)}
+.quiz-btn.wrong{background:rgba(200,75,49,.08);border-color:var(--wrong);color:var(--wrong)}
+.quiz-feedback{margin-top:.75rem;font-size:.85rem;font-weight:500;padding:.5rem .75rem;border-radius:6px;display:none}
+.quiz-feedback.show{display:block}
+.quiz-feedback.ok{background:rgba(45,122,79,.1);color:var(--correct)}
+.quiz-feedback.no{background:rgba(200,75,49,.08);color:var(--wrong)}
+
+/* FILL BLANK */
+.fillblank-wrap{display:grid;gap:1rem}
+.fillblank-item{background:var(--white);border-radius:var(--radius);padding:1.1rem 1.4rem;border:1px solid var(--parchment);font-size:.93rem;color:var(--ink-light);display:flex;flex-wrap:wrap;align-items:center;gap:.4rem}
+.fill-input{border:none;border-bottom:2px solid var(--accent);padding:.1rem .5rem;font-family:'DM Sans',sans-serif;font-size:.93rem;color:var(--ink);background:transparent;min-width:100px;outline:none;transition:border-color .2s}
+.fill-input:focus{border-color:var(--teal)}
+.fill-input.correct-ans{border-color:var(--correct);color:var(--correct)}
+.fill-input.wrong-ans{border-color:var(--wrong);color:var(--wrong)}
+.check-btn{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:.6rem 1.25rem;font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:500;cursor:pointer;margin-top:1rem;transition:background .2s}
+.check-btn:hover{background:var(--accent-warm)}
+
+/* LISTENING */
+.listen-block{background:linear-gradient(135deg,#1a1a2e,#16213e);border-radius:var(--radius-lg);padding:2rem;color:#fff;margin-bottom:2rem}
+.listen-header{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem}
+.listen-icon{font-size:2.5rem}
+.listen-title{font-family:'DM Serif Display',serif;font-size:1.2rem}
+.listen-sub{font-size:.82rem;color:rgba(255,255,255,.6)}
+.upload-zone{border:2px dashed rgba(255,255,255,.25);border-radius:var(--radius);padding:1.75rem;text-align:center;cursor:pointer;transition:all .2s;margin-bottom:1.25rem;position:relative}
+.upload-zone:hover,.upload-zone.drag{border-color:var(--gold);background:rgba(200,154,42,.08)}
+.upload-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.upload-icon{font-size:2rem;margin-bottom:.5rem}
+.upload-label{font-size:.88rem;color:rgba(255,255,255,.7);margin-bottom:.25rem}
+.upload-hint{font-size:.75rem;color:rgba(255,255,255,.4)}
+.upload-name{font-size:.82rem;color:var(--gold);margin-top:.5rem;font-weight:500}
+.audio-player-ui{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:1rem 1.25rem;display:flex;align-items:center;gap:1rem;margin-bottom:1rem;flex-wrap:wrap}
+.play-btn{width:44px;height:44px;border-radius:50%;background:var(--accent);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:#fff;flex-shrink:0;transition:background .2s,transform .15s}
+.play-btn:hover{background:var(--accent-warm);transform:scale(1.05)}
+.audio-info{flex:1;min-width:0}
+.audio-track{font-weight:500;font-size:.88rem;color:rgba(255,255,255,.9);margin-bottom:.2rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.audio-note{font-size:.72rem;color:rgba(255,255,255,.45)}
+.progress-wrap{flex:1;min-width:100px;display:flex;flex-direction:column;gap:.3rem}
+.progress-bar{height:5px;background:rgba(255,255,255,.15);border-radius:3px;cursor:pointer}
+.progress-fill{height:100%;background:var(--gold);border-radius:3px;width:0%;transition:width .25s;pointer-events:none}
+.time-display{font-size:.72rem;color:rgba(255,255,255,.45);text-align:right}
+audio#realAudio{display:none}
+.save-bar{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:.85rem 1.25rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem;margin-top:1rem}
+.save-bar-info{font-size:.82rem;color:rgba(255,255,255,.65)}
+.save-status{font-size:.78rem;color:rgba(255,255,255,.5);margin-top:.3rem}
+.save-changes-btn{background:var(--gold);color:var(--ink);border:none;border-radius:8px;padding:.45rem 1.1rem;font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:700;cursor:pointer;transition:opacity .2s}
+.save-changes-btn:hover{opacity:.88}
+.script-toggle{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:.45rem 1rem;color:rgba(255,255,255,.8);font-family:'DM Sans',sans-serif;font-size:.85rem;cursor:pointer;transition:background .2s;margin-top:.75rem}
+.script-toggle:hover{background:rgba(255,255,255,.14)}
+.script-box{margin-top:1rem;background:rgba(255,255,255,.05);border-radius:var(--radius);padding:1.25rem;font-size:.88rem;line-height:1.85;color:rgba(255,255,255,.8);display:none}
+.script-box.open{display:block}
+.script-box .sp{font-weight:600;color:var(--gold)}
+
+/* READING */
+.reading-text{background:var(--white);border-radius:var(--radius);padding:2rem 2.5rem;border-left:4px solid var(--gold);box-shadow:var(--shadow);font-size:.95rem;line-height:1.9;color:var(--ink-light);margin-bottom:2rem}
+.reading-text p{margin-bottom:.8rem}
+.reading-text strong{color:var(--ink)}
+
+/* RECEIPT */
+.receipt-card{background:var(--white);border-radius:var(--radius);padding:1.5rem;border:2px solid var(--parchment);font-family:monospace;font-size:.85rem;color:var(--ink);margin-bottom:1.5rem;box-shadow:var(--shadow)}
+.receipt-header{text-align:center;font-weight:700;margin-bottom:.75rem;font-size:.9rem;border-bottom:1px dashed var(--parchment);padding-bottom:.75rem}
+.receipt-row{display:flex;justify-content:space-between;margin-bottom:.3rem;font-size:.82rem}
+.receipt-row.discount{color:var(--correct)}
+.receipt-row.total{font-weight:700;border-top:1px dashed var(--parchment);padding-top:.5rem;margin-top:.5rem;font-size:.9rem}
+.receipt-footer{text-align:center;margin-top:.75rem;font-size:.78rem;color:var(--mist);border-top:1px dashed var(--parchment);padding-top:.5rem}
+
+/* SPEAKING */
+.exchange-wrap{display:grid;gap:1.25rem}
+.exchange-card{background:var(--white);border-radius:var(--radius);padding:1.5rem;border:1px solid var(--parchment);box-shadow:0 2px 8px rgba(26,26,46,.06)}
+.exchange-situation{font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--accent);margin-bottom:1rem}
+.exchange-line{display:flex;gap:.75rem;margin-bottom:.6rem;align-items:flex-start}
+.exchange-line:last-child{margin-bottom:0}
+.speaker-badge{font-size:.72rem;font-weight:700;text-transform:uppercase;border-radius:4px;padding:.2rem .5rem;white-space:nowrap;flex-shrink:0;margin-top:.15rem}
+.badge-a{background:rgba(124,61,142,.12);color:var(--accent)}
+.badge-b{background:rgba(42,125,125,.12);color:var(--teal)}
+.exchange-text{font-size:.9rem;color:var(--ink-light)}
+.exchange-text em{color:var(--ink);font-style:normal;font-weight:500}
+.fluency-tips{background:linear-gradient(135deg,#2a7d7d,#1e5e5e);border-radius:var(--radius-lg);padding:2rem;color:#fff;margin-top:2rem}
+.tip-list{display:grid;gap:.75rem;margin-top:.75rem}
+.tip-item{display:flex;gap:.75rem;align-items:flex-start}
+.tip-num{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.15);font-size:.72rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--gold)}
+.tip-text{font-size:.88rem;color:rgba(255,255,255,.82);line-height:1.6}
+.challenge-card{background:var(--ink);border-radius:var(--radius-lg);padding:2rem 2.5rem;color:#fff;position:relative;overflow:hidden;margin-top:1.5rem}
+.challenge-card::before{content:'';position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,rgba(124,61,142,.4),transparent 70%);border-radius:50%}
+.challenge-hints{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
+.hint-chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:100px;padding:.25rem .75rem;font-size:.78rem;color:rgba(255,255,255,.8)}
+.recorder-ui{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:1.25rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.rec-btn{display:flex;align-items:center;gap:.5rem;background:var(--accent);border:none;border-radius:100px;padding:.6rem 1.25rem;font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:600;color:#fff;cursor:pointer;transition:all .2s}
+.rec-btn:hover{background:var(--accent-warm)}
+.rec-btn.recording{background:#c0392b;animation:pulse 1.2s ease infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.7}}
+.rec-dot{width:8px;height:8px;border-radius:50%;background:#fff}
+.rec-status{font-size:.82rem;color:rgba(255,255,255,.6)}
+.rec-timer{font-size:.82rem;color:var(--gold);font-weight:600;min-width:40px}
+
+/* WRITING */
+.writing-model{background:var(--white);border-radius:var(--radius);padding:1.5rem;border:1px solid var(--parchment);box-shadow:0 2px 8px rgba(26,26,46,.06);margin-bottom:1.25rem}
+.model-label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--gold);margin-bottom:.75rem}
+.model-text{font-size:.92rem;color:var(--ink-light);line-height:1.8}
+.model-text p{margin-bottom:.6rem}
+.phrases-grid{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.25rem}
+.phrase-tag{background:var(--parchment);border-radius:100px;padding:.3rem .85rem;font-size:.82rem;color:var(--ink-light);border:1px solid #ddd9d0}
+textarea.writing-area{width:100%;border:2px solid var(--parchment);border-radius:var(--radius);padding:1.25rem;font-family:'DM Sans',sans-serif;font-size:.92rem;color:var(--ink);min-height:140px;resize:vertical;background:var(--white);outline:none;transition:border-color .2s;line-height:1.7}
+textarea.writing-area:focus{border-color:var(--accent)}
+.word-count{text-align:right;font-size:.78rem;color:var(--mist);margin-top:.4rem}
+
+/* ASSESSMENT */
+.assessment-grid{display:grid;gap:.75rem}
+.check-item{background:var(--white);border-radius:var(--radius);padding:1rem 1.25rem;border:2px solid var(--parchment);display:flex;align-items:center;gap:1rem;cursor:pointer;transition:all .2s}
+.check-item:hover{border-color:var(--accent)}
+.check-item.checked{border-color:var(--accent);background:rgba(124,61,142,.05)}
+.check-box{width:22px;height:22px;border-radius:6px;border:2px solid var(--parchment);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.9rem;transition:all .2s}
+.check-item.checked .check-box{background:var(--accent);border-color:var(--accent);color:#fff}
+.check-label{font-size:.9rem;color:var(--ink-light)}
+.check-item.checked .check-label{color:var(--ink);font-weight:500}
+.star-section{text-align:center;padding:2rem 0}
+.stars-display{font-size:2.5rem;letter-spacing:.15rem;margin:1rem 0}
+.stars-msg{font-size:.9rem;color:var(--slate)}
+.progress-summary{background:var(--white);border-radius:var(--radius);padding:1rem 1.5rem;margin-top:1rem;box-shadow:0 2px 8px rgba(26,26,46,.06);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+.progress-bar-outer{flex:1;min-width:150px;height:8px;background:var(--parchment);border-radius:4px}
+.progress-bar-inner{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-warm));border-radius:4px;transition:width .4s}
+.progress-label{font-size:.85rem;font-weight:600;color:var(--ink)}
+.completion-msg{background:linear-gradient(135deg,var(--correct),#3a9a65);color:#fff;border-radius:var(--radius-lg);padding:2rem 2.5rem;text-align:center;margin-top:1.5rem;display:none}
+.completion-msg.show{display:block}
+
+/* NEXT LESSON */
+.next-card{background:var(--white);border-radius:var(--radius-lg);padding:1.75rem;border:1px solid var(--parchment);box-shadow:var(--shadow);display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap}
+.next-label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--mist);margin-bottom:.3rem}
+.next-title{font-family:'DM Serif Display',serif;font-size:1.2rem;color:var(--ink);margin-bottom:.4rem}
+.next-desc{font-size:.88rem;color:var(--slate)}
+.next-topics{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.75rem}
+.next-chip{background:var(--cream);border-radius:100px;padding:.2rem .65rem;font-size:.75rem;color:var(--slate);border:1px solid var(--parchment)}
+
+/* ANSWER KEY */
+.answer-key{background:var(--ink);border-radius:var(--radius-lg);overflow:hidden}
+.answer-key-header{display:flex;align-items:center;justify-content:space-between;padding:1.25rem 2rem;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.08)}
+.answer-key-header h3{font-size:1rem;color:rgba(255,255,255,.9)}
+.ak-toggle{font-size:.82rem;color:rgba(255,255,255,.5);transition:transform .3s}
+.ak-toggle.open{transform:rotate(180deg)}
+.answer-key-body{display:none;padding:1.5rem 2rem}
+.answer-key-body.open{display:block}
+.ak-section{margin-bottom:1.25rem}
+.ak-section h4{font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--gold);margin-bottom:.5rem}
+.ak-item{display:flex;gap:.5rem;font-size:.88rem;margin-bottom:.3rem;color:rgba(255,255,255,.75)}
+.ak-num{font-weight:600;color:rgba(255,255,255,.5);min-width:20px}
+.ak-ans{color:rgba(255,255,255,.88)}
+
+/* NAV BUTTONS */
+.next-exercise-bar{display:flex;align-items:center;justify-content:flex-end;gap:1rem;padding-top:2rem;flex-wrap:wrap}
+.next-ex-btn{background:linear-gradient(135deg,var(--accent),var(--accent-warm));color:#fff;border:none;border-radius:100px;padding:.65rem 1.75rem;font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:.6rem;box-shadow:0 4px 16px rgba(124,61,142,.35);transition:transform .18s,box-shadow .18s}
+.next-ex-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(124,61,142,.4)}
+.next-ex-btn .arrow{font-size:1rem;transition:transform .2s}
+.next-ex-btn:hover .arrow{transform:translateX(4px)}
+.prev-ex-btn{background:transparent;color:var(--slate);border:2px solid var(--parchment);border-radius:100px;padding:.6rem 1.4rem;font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:500;cursor:pointer;transition:all .18s}
+.prev-ex-btn:hover{border-color:var(--accent);color:var(--accent)}
+.section-progress-label{font-size:.78rem;color:var(--mist);margin-right:auto}
+
+/* PHRASAL VERB TABLE */
+.pv-table{width:100%;border-collapse:collapse;font-size:.88rem;margin-bottom:1rem}
+.pv-table th{background:var(--accent);color:#fff;padding:.6rem 1rem;text-align:left;font-weight:500}
+.pv-table td{padding:.6rem 1rem;border-bottom:1px solid var(--parchment);color:var(--ink-light)}
+.pv-table td:first-child{font-weight:600;color:var(--ink);font-family:'DM Serif Display',serif}
+.pv-table tr:hover td{background:var(--cream)}
+
+/* TOAST */
+#toast{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--ink);color:#fff;border-radius:var(--radius);padding:.85rem 1.5rem;font-size:.88rem;box-shadow:var(--shadow-lg);z-index:9999;display:flex;align-items:center;gap:.6rem;transform:translateY(120%);transition:transform .3s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
+#toast.show{transform:translateY(0)}
+.toast-icon{font-size:1.1rem}
+
+/* UTILS */
+.divider{height:1px;background:var(--parchment);margin:2rem 0}
+.mt-2{margin-top:1rem}.mt-3{margin-top:1.5rem}.text-sm{font-size:.85rem}.text-muted{color:var(--slate)}
+footer{background:var(--ink);color:rgba(255,255,255,.5);text-align:center;padding:2rem;font-size:.82rem;margin-top:3rem}
+footer span{color:#d4aaff}
+
+/* ── AI WRITING CHECKER ── */
+.ai-checker{background:linear-gradient(135deg,#1a1a2e,#261030);border-radius:var(--radius-lg);padding:2rem;margin-top:1.5rem;position:relative;overflow:hidden}
+.ai-checker::before{content:'';position:absolute;top:-30px;right:-30px;width:160px;height:160px;background:radial-gradient(circle,rgba(124,61,142,.4),transparent 70%);border-radius:50%}
+.ai-checker-header{display:flex;align-items:flex-start;gap:.75rem;margin-bottom:1rem}
+.ai-checker-icon{font-size:1.6rem;margin-top:.1rem}
+.ai-checker-title{font-family:'DM Serif Display',serif;font-size:1.1rem;color:#fff;margin-bottom:.2rem}
+.ai-checker-sub{font-size:.8rem;color:rgba(255,255,255,.5);line-height:1.5}
+.ai-check-btn{background:linear-gradient(135deg,var(--accent),var(--accent-warm));color:#fff;border:none;border-radius:100px;padding:.7rem 1.75rem;font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:.5rem;box-shadow:0 4px 16px rgba(124,61,142,.4);transition:all .2s;margin-top:.5rem}
+.ai-check-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 24px rgba(124,61,142,.5)}
+.ai-check-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.ai-loading{display:none;align-items:center;gap:.75rem;margin-top:1.25rem}
+.ai-loading.show{display:flex}
+.ai-spinner{width:20px;height:20px;border:2px solid rgba(255,255,255,.2);border-top-color:#d4aaff;border-radius:50%;animation:spin .8s linear infinite;flex-shrink:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ai-loading-text{font-size:.85rem;color:rgba(255,255,255,.65)}
+.ai-result{display:none;margin-top:1.25rem;border-radius:var(--radius);overflow:hidden;border:1px solid rgba(255,255,255,.1)}
+.ai-result.show{display:block}
+.ai-result-header{background:rgba(255,255,255,.08);padding:.75rem 1.25rem;display:flex;align-items:center;justify-content:space-between}
+.ai-result-title{font-size:.78rem;font-weight:700;color:#d4aaff;text-transform:uppercase;letter-spacing:.5px}
+.ai-score-badge{border-radius:100px;padding:.25rem .85rem;font-size:.82rem;font-weight:700;color:#fff}
+.score-excellent{background:rgba(45,122,79,.6)}
+.score-good{background:rgba(42,125,125,.6)}
+.score-fair{background:rgba(200,154,42,.6)}
+.score-needs-work{background:rgba(200,75,49,.6)}
+.ai-result-body{background:rgba(255,255,255,.04);padding:1.25rem}
+.ai-result-body p{font-size:.88rem;color:rgba(255,255,255,.82);line-height:1.75;margin-bottom:.6rem}
+.ai-result-body p:last-child{margin-bottom:0}
+.ai-criteria{display:grid;gap:.6rem;margin:1rem 0}
+.ai-criterion{display:flex;gap:.75rem;align-items:flex-start;background:rgba(255,255,255,.05);border-radius:8px;padding:.7rem 1rem;border-left:3px solid rgba(255,255,255,.1)}
+.ai-criterion.pass{border-left-color:rgba(45,122,79,.7)}
+.ai-criterion.partial{border-left-color:rgba(200,154,42,.7)}
+.ai-criterion.fail{border-left-color:rgba(200,75,49,.7)}
+.criterion-icon{font-size:1rem;flex-shrink:0;margin-top:.1rem}
+.criterion-label{font-weight:600;color:rgba(255,255,255,.95);display:block;margin-bottom:.15rem;font-size:.82rem}
+.criterion-text{font-size:.84rem;color:rgba(255,255,255,.72);line-height:1.5}
+.ai-suggestions{background:rgba(124,61,142,.15);border-radius:8px;padding:1rem 1.1rem;margin-top:.75rem;border:1px solid rgba(124,61,142,.25)}
+.ai-suggestions h4{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#d4aaff;margin-bottom:.5rem}
+.ai-suggestions p{font-size:.84rem;color:rgba(255,255,255,.75);line-height:1.65}
+.ai-error{background:rgba(200,75,49,.12);border:1px solid rgba(200,75,49,.25);border-radius:var(--radius);padding:1rem 1.25rem;margin-top:1.25rem;display:none}
+.ai-error.show{display:block}
+.ai-error p{font-size:.85rem;color:#fca5a5;line-height:1.6}
+.ai-warning{background:rgba(255,255,255,.06);border-radius:8px;padding:.6rem .9rem;margin-top:1rem;font-size:.8rem;color:rgba(255,255,255,.45);display:flex;align-items:flex-start;gap:.4rem}
+.try-again-btn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.75);border-radius:100px;padding:.4rem 1rem;font-family:'DM Sans',sans-serif;font-size:.8rem;cursor:pointer;margin-top:.75rem;transition:background .2s;display:inline-block}
+.try-again-btn:hover{background:rgba(255,255,255,.15)}
+
+/* new AI sub-sections */
+.ai-section-label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#d4aaff;margin-bottom:.6rem}
+.ai-block-content{display:grid;gap:.55rem}
+.ai-error-row{background:rgba(255,255,255,.05);border-radius:8px;padding:.8rem 1rem;border-left:3px solid rgba(200,75,49,.6)}
+.ai-error-row .err-original{font-size:.84rem;color:#fca5a5;margin-bottom:.35rem}
+.ai-error-row .err-original span.wrong-word{text-decoration:line-through;opacity:.7}
+.ai-error-row .err-corrected{font-size:.84rem;color:#86efac;margin-bottom:.35rem}
+.ai-error-row .err-corrected span.right-word{font-weight:700}
+.ai-error-row .err-explanation{font-size:.8rem;color:rgba(255,255,255,.55);line-height:1.5;border-top:1px solid rgba(255,255,255,.08);padding-top:.3rem;margin-top:.3rem}
+.ai-corrected-box{background:rgba(45,122,79,.12);border:1px solid rgba(45,122,79,.3);border-radius:var(--radius);padding:1rem 1.25rem;font-size:.9rem;color:rgba(255,255,255,.88);line-height:1.75;font-style:italic}
+.ai-example-box{background:rgba(124,61,142,.15);border:1px solid rgba(124,61,142,.3);border-radius:var(--radius);padding:1rem 1.25rem;font-size:.9rem;color:rgba(255,255,255,.88);line-height:1.75;font-style:italic;margin-bottom:.5rem}
+.ai-example-note{font-size:.8rem;color:rgba(255,255,255,.45);line-height:1.5}
+
+/* ══ SECTION LAUNCHER ══ */
+.launcher-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+@media(max-width:860px){.launcher-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.launcher-grid{grid-template-columns:1fr}}
+
+.launcher-card{
+  position:relative;border:none;border-radius:var(--radius-lg);
+  overflow:hidden;cursor:pointer;
+  display:flex;flex-direction:column;
+  min-height:220px;
+  box-shadow:0 4px 20px rgba(26,26,46,.13);
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s;
+  text-align:left;background:#000;
+}
+.launcher-card:hover{
+  transform:translateY(-6px) scale(1.02);
+  box-shadow:0 16px 48px rgba(26,26,46,.22);
+}
+.launcher-card:active{transform:translateY(-2px) scale(1.01)}
+
+/* Background image */
+.lc-img{
+  position:absolute;inset:0;
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .4s ease;
+  will-change:transform;
+}
+.launcher-card:hover .lc-img{transform:scale(1.07)}
+
+/* Gradient overlay */
+.lc-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(
+    to bottom,
+    rgba(0,0,0,.08) 0%,
+    rgba(0,0,0,.18) 30%,
+    rgba(0,0,0,.72) 75%,
+    rgba(0,0,0,.88) 100%
+  );
+  transition:opacity .25s;
+}
+.launcher-card:hover .lc-overlay{opacity:.92}
+
+/* Colored accent top strip */
+.lc-strip{
+  position:absolute;top:0;left:0;right:0;height:4px;
+  background:var(--card-color);z-index:3;
+}
+
+/* Card content */
+.lc-content{
+  position:relative;z-index:2;
+  display:flex;flex-direction:column;
+  height:100%;padding:1.1rem 1.25rem 1.1rem;
+  justify-content:flex-end;
+}
+.lc-badge{
+  display:inline-flex;align-items:center;gap:.35rem;
+  background:var(--card-color);
+  border-radius:100px;padding:.22rem .75rem;
+  font-size:.7rem;font-weight:700;color:#fff;
+  letter-spacing:.4px;text-transform:uppercase;
+  margin-bottom:.6rem;align-self:flex-start;
+  box-shadow:0 2px 8px rgba(0,0,0,.25);
+}
+.lc-icon{font-size:1rem}
+.lc-title{
+  font-family:'DM Serif Display',serif;
+  font-size:1.2rem;color:#fff;
+  line-height:1.15;margin-bottom:.35rem;
+  text-shadow:0 1px 4px rgba(0,0,0,.5);
+}
+.lc-desc{
+  font-size:.78rem;color:rgba(255,255,255,.82);
+  line-height:1.5;margin-bottom:.75rem;
+  text-shadow:0 1px 3px rgba(0,0,0,.4);
+}
+.lc-arrow{
+  display:inline-flex;align-items:center;gap:.4rem;
+  background:rgba(255,255,255,.15);
+  backdrop-filter:blur(6px);
+  border:1px solid rgba(255,255,255,.25);
+  border-radius:100px;padding:.3rem .85rem;
+  font-size:.78rem;font-weight:600;color:#fff;
+  transition:background .2s,border-color .2s;
+  align-self:flex-start;
+}
+.launcher-card:hover .lc-arrow{
+  background:var(--card-color);
+  border-color:var(--card-color);
+}
+
+/* ══ SECTION PANELS ══ */
+.section-panel{
+  position:fixed;inset:0;z-index:500;
+  background:var(--cream);
+  overflow-y:auto;
+  transform:translateX(100%);
+  transition:transform .35s cubic-bezier(.4,0,.2,1);
+  will-change:transform;
+}
+.section-panel.open{transform:translateX(0)}
+
+.panel-header{
+  position:sticky;top:0;z-index:10;
+  background:rgba(247,245,240,.97);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--parchment);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.75rem 2rem;gap:1rem;
+  min-height:58px;
+}
+.panel-back-btn{
+  display:flex;align-items:center;gap:.5rem;
+  background:var(--accent);color:#fff;border:none;
+  border-radius:100px;padding:.45rem 1.1rem;
+  font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:600;
+  cursor:pointer;white-space:nowrap;transition:background .18s;
+}
+.panel-back-btn:hover{background:var(--accent-warm)}
+.back-arrow{font-size:1rem}
+.panel-header-title{
+  display:flex;align-items:center;gap:.5rem;
+  font-family:'DM Serif Display',serif;font-size:1rem;color:var(--ink);
+}
+.panel-header-icon{font-size:1.1rem}
+.panel-close-x{
+  background:transparent;border:none;cursor:pointer;
+  font-size:1.1rem;color:var(--mist);padding:.35rem .5rem;
+  border-radius:6px;transition:color .15s,background .15s;
+}
+.panel-close-x:hover{color:var(--ink);background:var(--parchment)}
+
+.panel-body{max-width:920px;margin:0 auto;padding:2rem 1.5rem 5rem}
+.panel-body .lesson-section{border:none;padding:2rem 0}
+
+.panel-bottom-nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.5rem 0 0;
+  border-top:1px solid var(--parchment);
+  margin-top:2.5rem;
+  gap:1rem;flex-wrap:wrap;
+}
+.panel-nav-btn{
+  background:var(--white);color:var(--ink);
+  border:2px solid var(--parchment);border-radius:100px;
+  padding:.55rem 1.3rem;
+  font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:500;
+  cursor:pointer;transition:all .18s;
+}
+.panel-nav-btn:hover{border-color:var(--accent);color:var(--accent)}
+.panel-nav-next{
+  background:linear-gradient(135deg,var(--accent),var(--accent-warm));
+  color:#fff;border:none;
+  box-shadow:0 4px 14px rgba(124,61,142,.3);
+}
+.panel-nav-next:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(124,61,142,.4);color:#fff}
+.panel-home-btn{background:var(--ink);color:rgba(255,255,255,.85);border-color:var(--ink)}
+.panel-home-btn:hover{background:#2e2e4e;color:#fff;border-color:#2e2e4e}
+
+/* Panel backdrop (for keyboard trap) */
+.panel-backdrop{
+  display:none;
+  position:fixed;inset:0;z-index:499;
+  background:rgba(0,0,0,.45);
+  backdrop-filter:blur(2px);
+}
+
+/* Progress dots in header */
+.panel-dots{display:flex;gap:.3rem;align-items:center}
+.panel-dot{width:7px;height:7px;border-radius:50%;background:var(--parchment);cursor:pointer;transition:background .2s}
+.panel-dot.active{background:var(--accent)}
+
+/* Inline assessment area */
+#inline-assess{margin-top:2.5rem;padding-top:2rem;border-top:2px solid var(--parchment)}
+
+/* Mobile adjustments */
+@media(max-width:600px){
+  .panel-header{padding:.65rem 1rem}
+  .panel-back-btn{font-size:.75rem;padding:.4rem .8rem}
+  .panel-body{padding:1.25rem 1rem 4rem}
+}
+
+
+/* ══ PER-SECTION INTRO (objectives + warmup) ══ */
+.ps-intro{
+  background:linear-gradient(135deg,#f0f7ff,#fafbff);
+  border:1px solid #d4e8f8;border-radius:var(--radius-lg);
+  padding:1.75rem;margin-bottom:2rem;
+  display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;
+}
+@media(max-width:680px){.ps-intro{grid-template-columns:1fr}}
+.ps-intro-label{
+  font-size:.7rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:1px;color:var(--accent);margin-bottom:.85rem;
+}
+.ps-obj-grid{display:grid;gap:.55rem}
+.ps-obj-card{
+  display:flex;gap:.75rem;align-items:flex-start;
+  background:#fff;border:1px solid #e0eefa;
+  border-radius:10px;padding:.65rem .85rem;font-size:.84rem;
+  color:var(--ink-light);line-height:1.5;
+}
+.ps-obj-card strong{color:var(--ink)}
+.ps-obj-icon{font-size:1rem;flex-shrink:0;margin-top:.1rem}
+.ps-warmup-questions{display:grid;gap:.6rem;margin-bottom:.75rem}
+.ps-wq{
+  display:flex;gap:.65rem;align-items:flex-start;
+  background:#fff;border:1px solid #e0eefa;
+  border-radius:10px;padding:.65rem .85rem;
+}
+.ps-wq-num{
+  width:22px;height:22px;border-radius:50%;
+  background:var(--accent);color:#fff;
+  font-size:.72rem;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;margin-top:.1rem;
+}
+.ps-wq p{font-size:.84rem;color:var(--ink-light);margin:0;line-height:1.5}
+.ps-quick-think{
+  background:linear-gradient(135deg,var(--accent),var(--accent-warm));
+  border-radius:10px;padding:.75rem 1rem;
+  font-size:.82rem;color:#fff;line-height:1.5;
+}
+.ps-quick-think strong{color:#fff}
+
+
+/* ══ CONTINUE / BACK BUTTONS ══ */
+.sec-continue-wrap{
+  display:flex;align-items:center;justify-content:flex-end;
+  gap:.75rem;margin:1.75rem 0 0;padding-top:1.25rem;
+  border-top:1px solid var(--parchment);
+}
+.sec-continue-btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:linear-gradient(135deg,var(--accent),var(--accent-warm));
+  color:#fff;border:none;border-radius:100px;
+  padding:.7rem 1.75rem;
+  font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:700;
+  cursor:pointer;
+  box-shadow:0 4px 16px rgba(124,61,142,.35);
+  transition:transform .18s,box-shadow .18s;
+}
+.sec-continue-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(124,61,142,.45)}
+.sec-back-btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--white);color:var(--slate);
+  border:2px solid var(--parchment);border-radius:100px;
+  padding:.65rem 1.4rem;
+  font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:500;
+  cursor:pointer;transition:all .18s;
+}
+.sec-back-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div id="toast"><span class="toast-icon">✅</span><span id="toastMsg">Saved!</span></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">EnglishPro</div>
+  <ul class="nav-links">
+    <li><a href="#" onclick="openPanel('vocab');return false">Vocabulary</a></li>
+    <li><a href="#" onclick="openPanel('grammar');return false">Grammar</a></li>
+    <li><a href="#" onclick="openPanel('listen');return false">Listening</a></li>
+    <li><a href="#" onclick="openPanel('reading');return false">Reading</a></li>
+    <li><a href="#" onclick="openPanel('speaking');return false">Speaking</a></li>
+    <li><a href="#" onclick="openPanel('writing');return false">Writing</a></li>
+  </ul>
+  <button class="nav-save-btn" onclick="saveAllChanges()"><span class="save-dot"></span> Save Progress</button>
+</nav>
+
+<!-- HERO — Open English Style -->
+<header class="hero">
+  <!-- Decorative blobs -->
+  <div class="hero-blob hero-blob-1"></div>
+  <div class="hero-blob hero-blob-2"></div>
+
+  <!-- LEFT: Text -->
+  <div class="hero-content">
+    <div class="hero-badge">📚 Unit 3 · Intermediate · B1</div>
+    <h1>Master English for <em>Real Life</em> Shopping</h1>
+    <p class="hero-desc">
+      Learn sizes, measurements, discounts &amp; sales vocabulary. Practice
+      <strong>separable phrasal verbs</strong>, reported speech with modals, and
+      role-play real clothing store conversations.
+    </p>
+    <div class="hero-meta">
+      <span class="hero-tag">⬡ B1 Intermediate</span>
+      <span class="hero-tag">⏱ 60 Minutes</span>
+      <span class="hero-tag">🛍️ Shopping &amp; Clothing</span>
+      <span class="hero-tag">🗣️ Role-Play</span>
+    </div>
+  </div>
+
+  <!-- CENTER: Conversation photo -->
+  <div class="hero-visual">
+    <div class="hero-convo-wrap">
+      <img
+        class="hero-convo-img"
+        src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=560&q=80&fit=crop"
+        alt="Two adults having an animated English conversation face to face in a bright modern setting">
+      <div class="hero-convo-badge hero-convo-badge--left">👩‍🏫 Native Teacher</div>
+      <div class="hero-convo-badge hero-convo-badge--right">🎓 You</div>
+      <div class="hero-convo-label">Real conversation practice</div>
+    </div>
+  </div>
+
+  <!-- RIGHT: Info card -->
+  <div class="hero-card-wrap">
+    <div class="hero-info-card">
+      <h3>Start This Lesson <strong>Right Now</strong></h3>
+      <div class="hero-stat-grid">
+        <div class="hero-stat">
+          <div class="hero-stat-num">6</div>
+          <div class="hero-stat-label">Skills Practised</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">36</div>
+          <div class="hero-stat-label">New Vocabulary</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">3</div>
+          <div class="hero-stat-label">Grammar Points</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">B1</div>
+          <div class="hero-stat-label">CEFR Level</div>
+        </div>
+      </div>
+      <button class="hero-start-btn" onclick="document.getElementById('launcher-section').scrollIntoView({behavior:'smooth'})">
+        Begin the Lesson →
+      </button>
+      <p class="hero-note">✓ Free &nbsp;·&nbsp; ✓ AI writing feedback &nbsp;·&nbsp; ✓ Save progress</p>
+    </div>
+  </div>
+</header>
+
+<!-- SKILL BAR -->
+<div class="skill-bar">
+  <div class="container">
+    <div class="skill-bar-inner">
+      <div class="skill-pill"><span class="skill-dot"></span> Vocabulary</div>
+      <div class="skill-pill"><span class="skill-dot"></span> Grammar</div>
+      <div class="skill-pill"><span class="skill-dot"></span> Listening</div>
+      <div class="skill-pill"><span class="skill-dot"></span> Reading</div>
+      <div class="skill-pill"><span class="skill-dot"></span> Speaking</div>
+      <div class="skill-pill"><span class="skill-dot"></span> Writing</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ SECTION LAUNCHER ══════ -->
+<section id="launcher-section" style="padding:3rem 0;border-bottom:1px solid var(--parchment)">
+  <div class="container">
+    <div class="section-label">🚀 Choose a Section</div>
+    <h2 class="section-title">What do you want to practise?</h2>
+    <p class="section-sub" style="margin-bottom:1.75rem">Click any card to open that section in a full-screen panel. Press <strong>← Back</strong> or <kbd>Esc</kbd> to return here.</p>
+    <div class="launcher-grid">
+
+      <!-- VOCABULARY -->
+      <button class="launcher-card" onclick="openPanel('vocab')" style="--card-color:var(--accent)">
+        <img class="lc-img" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&q=75" alt="A bright clothing store with colourful garments on racks" loading="lazy">
+        <div class="lc-overlay"></div>
+        <div class="lc-strip"></div>
+        <div class="lc-content">
+          <span class="lc-badge"><span class="lc-icon">📖</span> Vocabulary</span>
+          <span class="lc-title">Words &amp; Phrases</span>
+          <span class="lc-desc">Sizes, discounts, clothing — 36 illustrated words across 5 categories</span>
+          <span class="lc-arrow">Open section →</span>
+        </div>
+      </button>
+
+      <!-- GRAMMAR -->
+      <button class="launcher-card" onclick="openPanel('grammar')" style="--card-color:#1e5f8c">
+        <img class="lc-img" src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&q=75" alt="An adult student studying grammar in a notebook at a desk" loading="lazy">
+        <div class="lc-overlay"></div>
+        <div class="lc-strip"></div>
+        <div class="lc-content">
+          <span class="lc-badge"><span class="lc-icon">⚙️</span> Grammar</span>
+          <span class="lc-title">Grammar Rules</span>
+          <span class="lc-desc">Verb + -er/or · Reported speech with modals · Separable phrasal verbs</span>
+          <span class="lc-arrow">Open section →</span>
+        </div>
+      </button>
+
+      <!-- LISTENING -->
+      <button class="launcher-card" onclick="openPanel('listen')" style="--card-color:#2a7d7d">
+        <img class="lc-img" src="https://images.unsplash.com/photo-1590736969955-71cc94901144?w=600&q=75" alt="A person wearing headphones listening attentively in a language lab" loading="lazy">
+        <div class="lc-overlay"></div>
+        <div class="lc-strip"></div>
+        <div class="lc-content">
+          <span class="lc-badge"><span class="lc-icon">🎧</span> Listening</span>
+          <span class="lc-title">Listening Practice</span>
+          <span class="lc-desc">Identify topics · understand information types · clothing store dialog</span>
+          <span class="lc-arrow">Open section →</span>
+        </div>
+      </button>
+
+      <!-- READING -->
+      <button class="launcher-card" onclick="openPanel('reading')" style="--card-color:#8a6d00">
+        <img class="lc-img" src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600&q=75" alt="A person reading and highlighting text in a document at a desk" loading="lazy">
+        <div class="lc-overlay"></div>
+        <div class="lc-strip"></div>
+        <div class="lc-content">
+          <span class="lc-badge"><span class="lc-icon">📄</span> Reading</span>
+          <span class="lc-title">Reading Skills</span>
+          <span class="lc-desc">Predict from titles · scan a real store receipt · answer comprehension questions</span>
+          <span class="lc-arrow">Open section →</span>
+        </div>
+      </button>
+
+      <!-- SPEAKING -->
+      <button class="launcher-card" onclick="openPanel('speaking')" style="--card-color:#2a6b3c">
+        <img class="lc-img" src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=600&q=75" alt="Two adults having a conversation in a bright clothing store" loading="lazy">
+        <div class="lc-overlay"></div>
+        <div class="lc-strip"></div>
+        <div class="lc-content">
+          <span class="lc-badge"><span class="lc-icon">🗣️</span> Speaking</span>
+          <span class="lc-title">Speaking &amp; Role-Play</span>
+          <span class="lc-desc">4 real clothing store dialogs · fluency tips · role-play challenge</span>
+          <span class="lc-arrow">Open section →</span>
+        </div>
+      </button>
+
+      <!-- WRITING -->
+      <button class="launcher-card" onclick="openPanel('writing')" style="--card-color:#8c2a2a">
+        <img class="lc-img" src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=600&q=75" alt="An adult writing carefully in a notebook with a pen at a clean desk" loading="lazy">
+        <div class="lc-overlay"></div>
+        <div class="lc-strip"></div>
+        <div class="lc-content">
+          <span class="lc-badge"><span class="lc-icon">✍️</span> Writing</span>
+          <span class="lc-title">Writing + AI Check</span>
+          <span class="lc-desc">Write a summary · get spelling &amp; grammar feedback from AI · see a model example</span>
+          <span class="lc-arrow">Open section →</span>
+        </div>
+      </button>
+
+    </div>
+
+    <!-- Assessment & Answers stay inline below the launcher -->
+    <div id="inline-assess">
+<!-- ══════════════════════ ASSESSMENT ══ -->
+<section class="lesson-section" id="assessment-section">
+  <div class="container">
+    <div class="section-label">✅ Self-Assessment</div>
+    <h2 class="section-title">How Did You Do?</h2>
+    <p class="section-sub">Click each item you can do now. Be honest — this helps you know what to review.</p>
+
+    <div class="assessment-grid">
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-label">I can use vocabulary for clothing sizes, measurements, discounts, and sales in realistic contexts.</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-label">I can add <em>-er / -or</em> to verbs to form nouns: <em>teacher, driver, instructor, collector, builder.</em></div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-label">I can use <em>said / told</em> to report speech with modals — changing <em>may → might, can → could, am able to → was able to.</em></div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-label">I can use separable phrasal verbs correctly: noun before OR after the particle; pronoun ONLY between the two parts.</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-label">I can read a title and predict what information the text will contain before I start reading.</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-label">I can role-play a clothing store conversation — asking about sizes, discounts, and using separable phrasal verbs.</div></div>
+    </div>
+
+    <div class="star-section">
+      <div class="stars-display" id="starsDisplay">☆☆☆☆☆</div>
+      <div class="stars-msg" id="starsMsg">Complete the checklist above to see your score.</div>
+      <div class="progress-summary">
+        <span class="progress-label" id="progressLabel">0 / 6 objectives completed</span>
+        <div class="progress-bar-outer"><div class="progress-bar-inner" id="progressBarInner" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <div class="completion-msg" id="completionMsg">
+      <h3>🎉 Lesson 3 Complete!</h3>
+      <p>Outstanding work! You've practised all 6 skills and met every objective. You're ready for Lesson 4: <em>Let's Play Ball!</em></p>
+    </div>
+
+    <div style="display:flex;justify-content:center;margin-top:1.5rem">
+      <button class="save-changes-btn" style="padding:.75rem 2rem;font-size:.95rem" onclick="saveAllChanges()">💾 Save All Progress</button>
+    </div>
+
+    <div class="divider"></div>
+    <div class="section-label">🚀 What's Next</div>
+    <h2 class="section-title">Lesson 4 Preview</h2>
+    <div class="next-card">
+      <div style="font-size:3rem;flex-shrink:0">🏀</div>
+      <div>
+        <div class="next-label">Coming Up · Lesson 4</div>
+        <div class="next-title">"Let's Play Ball!"</div>
+        <div class="next-desc">Ask for and give information about linear measurement, age, weight, and temperature. Learn how + adjective questions, simple present if-clauses, and indefinite pronouns.</div>
+        <div class="next-topics">
+          <span class="next-chip">Basketball vocabulary</span>
+          <span class="next-chip">How tall/far/fast questions</span>
+          <span class="next-chip">If + simple present (truths)</span>
+          <span class="next-chip">Indefinite pronouns: some, any, much, many</span>
+          <span class="next-chip">US & metric measurements</span>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:center;margin-top:1.5rem">
+      <button class="next-ex-btn" style="padding:.8rem 2.5rem;font-size:1rem" onclick="alert('Lesson 4 coming soon! 🚀')">Start Lesson 4 <span class="arrow">→</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ANSWER KEY -->
+<section class="lesson-section" id="answers">
+  <div class="container">
+    <div class="answer-key">
+      <div class="answer-key-header" onclick="toggleAnswerKey()">
+        <h3>🗝 Answer Key</h3>
+        <span class="ak-toggle" id="akToggle">▼</span>
+      </div>
+      <div class="answer-key-body" id="akBody">
+        <div class="ak-section"><h4>Vocabulary Quiz</h4>
+          <div class="ak-item"><span class="ak-num">1.</span><span class="ak-ans">B) $250 (50% off $500)</span></div>
+          <div class="ak-item"><span class="ak-num">2.</span><span class="ak-ans">B) The coats have a defect.</span></div>
+          <div class="ak-item"><span class="ak-num">3.</span><span class="ak-ans">B) try on</span></div>
+          <div class="ak-item"><span class="ak-num">4.</span><span class="ak-ans">B) inches</span></div>
+          <div class="ak-item"><span class="ak-num">5.</span><span class="ak-ans">B) amounts to</span></div>
+        </div>
+        <div class="ak-section"><h4>Grammar — Exercise 1 (Verb + -er/-or)</h4>
+          <div class="ak-item"><span class="ak-num">1.</span><span class="ak-ans">driver</span></div>
+          <div class="ak-item"><span class="ak-num">2.</span><span class="ak-ans">dishwasher</span></div>
+          <div class="ak-item"><span class="ak-num">3.</span><span class="ak-ans">instructor</span></div>
+          <div class="ak-item"><span class="ak-num">4.</span><span class="ak-ans">sharpener</span></div>
+          <div class="ak-item"><span class="ak-num">5.</span><span class="ak-ans">builder</span></div>
+        </div>
+        <div class="ak-section"><h4>Grammar — Exercise 2 (Reported Speech)</h4>
+          <div class="ak-item"><span class="ak-num">1.</span><span class="ak-ans">B) He told me that they might go out tonight.</span></div>
+          <div class="ak-item"><span class="ak-num">2.</span><span class="ak-ans">B) She said I could leave early.</span></div>
+          <div class="ak-item"><span class="ak-num">3.</span><span class="ak-ans">B) He said he wasn't able to play because his foot hurt.</span></div>
+        </div>
+        <div class="ak-section"><h4>Grammar — Exercise 3 (Phrasal Verbs)</h4>
+          <div class="ak-item"><span class="ak-num">1.</span><span class="ak-ans">B) He took it out.</span></div>
+          <div class="ak-item"><span class="ak-num">2.</span><span class="ak-ans">B) Jack didn't look it up.</span></div>
+          <div class="ak-item"><span class="ak-num">3.</span><span class="ak-ans">B) Tim will wake her up.</span></div>
+          <div class="ak-item"><span class="ak-num">4.</span><span class="ak-ans">B) She hung up her clothes. → She hung them up.</span></div>
+        </div>
+        <div class="ak-section"><h4>Listening Comprehension</h4>
+          <div class="ak-item"><span class="ak-num">1.</span><span class="ak-ans">B) tennis clothes</span></div>
+          <div class="ak-item"><span class="ak-num">2.</span><span class="ak-ans">B) information about places with bargains + advice about flea markets and garage sales</span></div>
+          <div class="ak-item"><span class="ak-num">3.</span><span class="ak-ans">B) the subject — a word or phrase</span></div>
+        </div>
+        <div class="ak-section"><h4>Reading — Predicting from Titles</h4>
+          <div class="ak-item"><span class="ak-num">1.</span><span class="ak-ans">B) career fields and college courses (a and c from the textbook)</span></div>
+          <div class="ak-item"><span class="ak-num">2.</span><span class="ak-ans">B) What kind of shoes do racers wear? + Which bicycles are the lightest and fastest? (a and c)</span></div>
+        </div>
+        <div class="ak-section"><h4>Reading — Store Receipt</h4>
+          <div class="ak-item"><span class="ak-num">1.</span><span class="ak-ans">B) 25% off (–$6.00 on $24.00 slacks)</span></div>
+          <div class="ak-item"><span class="ak-num">2.</span><span class="ak-ans">C) $25.00 ($100 – 75% = $25)</span></div>
+          <div class="ak-item"><span class="ak-num">3.</span><span class="ak-ans">C) 5%</span></div>
+          <div class="ak-item"><span class="ak-num">4.</span><span class="ak-ans">A) $81.00 (total discount)</span></div>
+        </div>
+        <div class="ak-section"><h4>Textbook Exercises (from PDF)</h4>
+          <div class="ak-item"><span class="ak-num">PV Ex. C</span><span class="ak-ans">1. He took it out. 2. They wrote it down. 3. He turns them off at 11pm. 4. She hung them up. 5. We're going to talk them over. 6. I didn't turn it down. 7. They don't throw them out every day.</span></div>
+          <div class="ak-item"><span class="ak-num">Modal Ex. B</span><span class="ak-ans">1. might · 2. could / I was · 3. couldn't · 4. wasn't able to / his foot hurt · 5. couldn't / he didn't · 6. were able to</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>    </div>
+  </div>
+</section>
+
+<!-- ══════ SECTION PANELS ══════ -->
+
+<div class="section-panel" id="panel-vocab" role="dialog" aria-modal="true" aria-label="Vocabulary section">
+  <div class="panel-header">
+    <button class="panel-back-btn" onclick="closePanel()" aria-label="Go back to section list">
+      <span class="back-arrow">←</span> Back to Sections
+    </button>
+    <div class="panel-header-title">
+      <span class="panel-header-icon">📖</span>
+      <span>Vocabulary</span>
+    </div>
+    <button class="panel-close-x" onclick="closePanel()" aria-label="Close panel">✕</button>
+  </div>
+  <div class="panel-body" id="panel-body-vocab">
+
+<div class="ps-intro">
+  <div class="ps-objectives">
+    <div class="ps-intro-label">🎯 Objectives — Vocabulary</div>
+    <div class="ps-obj-grid">
+      <div class="ps-obj-card"><span class="ps-obj-icon">📏</span><span>Name and use <strong>measurements &amp; sizes</strong>: size, waist, length, inch, centimeter, medium</span></div>
+      <div class="ps-obj-card"><span class="ps-obj-icon">💰</span><span>Use <strong>sales &amp; discount</strong> vocabulary: sale, discount, percent, tax, bargain, receipt</span></div>
+      <div class="ps-obj-card"><span class="ps-obj-icon">👔</span><span>Describe <strong>clothing items</strong>: jeans, fabric, irregular, dressing room, try on, sew</span></div>
+      <div class="ps-obj-card"><span class="ps-obj-icon">🔤</span><span>Recognize <strong>key structures</strong> from the lesson: phrasal verbs, reported speech patterns</span></div>
+    </div>
+  </div>
+  <div class="ps-warmup">
+    <div class="ps-intro-label">💬 Warm-Up</div>
+    <div class="ps-warmup-questions">
+      <div class="ps-wq"><span class="ps-wq-num">1</span><p>How do you say your clothing size in your language? Do you use letters (S/M/L) or numbers?</p></div>
+      <div class="ps-wq"><span class="ps-wq-num">2</span><p>When was the last time you went shopping for clothes? What did you buy?</p></div>
+    </div>
+    <div class="ps-quick-think">⚡ <strong>Quick Think:</strong> Name 5 pieces of clothing in English before you look at the vocabulary cards!</div>
+  </div>
+</div>
+
+    <!-- ══════════════════════ VOCABULARY ══ -->
+<section class="lesson-section" id="vocab-section">
+  <div class="container">
+    <div class="section-label">📖 Vocabulary</div>
+    <h2 class="section-title">Complete Lesson 3 Vocabulary</h2>
+    <p class="section-sub">All vocabulary from this lesson — organized by category. Use the tabs to navigate.</p>
+
+    <img class="section-img"
+      src="https://images.unsplash.com/photo-1558171813-7a8a4f8a0e50?w=900&q=80"
+      alt="A professional tailor measuring fabric with a tape measure — clothing alterations in a shop">
+
+    <!-- TABS -->
+    <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem">
+      <button class="vtab active" onclick="showTab('tv1')">📏 Sizes & Measurements</button>
+      <button class="vtab" onclick="showTab('tv2')">💰 Sales & Discounts</button>
+      <button class="vtab" onclick="showTab('tv3')">👔 Clothing</button>
+      <button class="vtab" onclick="showTab('tv4')">🔧 Verbs</button>
+      <button class="vtab" onclick="showTab('tv5')">💬 Other & Facilitative</button>
+      <button class="vtab" onclick="showTab('tv6')">📐 Key Structures</button>
+    </div>
+
+    <!-- TAB 1: SIZES & MEASUREMENTS -->
+    <div id="tv1" class="vtab-panel">
+      <div style="background:rgba(124,61,142,.08);border-left:4px solid var(--accent);border-radius:8px;padding:.75rem 1rem;margin-bottom:1.25rem;font-size:.85rem;color:var(--ink-light)">
+        <strong style="color:var(--accent)">📌 Sizes, Measurements &amp; Clothing Fit</strong> — Core vocabulary from the clothing store dialog and uniform sizing charts.
+      </div>
+      <div class="vocab-grid">
+        <div class="vocab-card">
+          <img class="vocab-card-img" src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=600&q=75" alt="Clothing size labels on a rack of garments in a store" loading="lazy" onerror="this.style.display='none'">
+          <div class="vocab-card-body">
+            <div class="vocab-word">size</div>
+            <div class="vocab-pos">noun</div>
+            <div class="vocab-def">The measurement of how big or small a piece of clothing is. Common sizes: small (S), medium (M), large (L), extra large (XL); or numbers like 8, 10, 12 (women's) or 32, 34, 36 (men's pants).</div>
+            <div class="vocab-ex">"Do you know your size, sir?" &nbsp;|&nbsp; "I think I usually wear a medium jacket."</div>
+          </div>
+        </div>
+        <div class="vocab-card">
+          <img class="vocab-card-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=75" alt="A tailor taking body measurements with a tape measure" loading="lazy" onerror="this.style.display='none'">
+          <div class="vocab-card-body">
+            <div class="vocab-word">measurement</div>
+            <div class="vocab-pos">noun</div>
+            <div class="vocab-def">The result of measuring something — a number that shows how big or long something is.</div>
+            <div class="vocab-ex">"I'll need to take three measurements: bust, waist, and hips." &nbsp;|&nbsp; "What measurements do you need?"</div>
+          </div>
+        </div>
+        <div class="vocab-card">
+          <img class="vocab-card-img" src="https://images.unsplash.com/photo-1595515106969-1ce29566ff1c?w=600&q=75" alt="Close-up of a tape measure being used to measure fabric" loading="lazy" onerror="this.style.display='none'">
+          <div class="vocab-card-body">
+            <div class="vocab-word">measure (v)</div>
+            <div class="vocab-pos">verb</div>
+            <div class="vocab-def">To find out the exact size or length of something using a ruler or tape measure.</div>
+            <div class="vocab-ex">"I'd like to measure you." &nbsp;|&nbsp; "Let's measure your waist and leg length."</div>
+          </div>
+        </div>
+        <div class="vocab-card">
+          <img class="vocab-card-img" src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600&q=75" alt="A person trying on a well-fitting blazer jacket in a store" loading="lazy" onerror="this.style.display='none'">
+          <div class="vocab-card-body">
+            <div class="vocab-word">fit (v/n)</div>
+            <div class="vocab-pos">verb · noun · fit/fit (irregular)</div>
+            <div class="vocab-def">Verb: when clothing is the right size for your body. Noun: how well clothing matches your body size.</div>
+            <div class="vocab-ex">"Clothes that fit well always look best." &nbsp;|&nbsp; "A good fit usually feels better, too."</div>
+          </div>
+        </div>
+        <div class="vocab-card">
+          <img class="vocab-card-img" src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=600&q=75" alt="A tailor measuring the length of trouser legs with a tape measure" loading="lazy" onerror="this.style.display='none'">
+          <div class="vocab-card-body">
+            <div class="vocab-word">length</div>
+            <div class="vocab-pos">noun</div>
+            <div class="vocab-def">How long something is. Used for sleeve length, leg length, inseam. Usually measured in inches or centimeters.</div>
+            <div class="vocab-ex">"I'll take your waist measurement and leg length." &nbsp;|&nbsp; "The sleeve length is 32 inches."</div>
+          </div>
+        </div>
+        <div class="vocab-card">
+          <img class="vocab-card-img" src="https://images.unsplash.com/photo-1594938298603-c8148c4b4545?w=600&q=75" alt="A tailor measuring the waist of a customer in a tailor shop" loading="lazy" onerror="this.style.display='none'">
+          <div class="vocab-card-body">
+            <div class="vocab-word">waist</div>
+            <div class="vocab-pos">noun</div>
+            <div class="vocab-def">The narrow part of the body between the chest and the hips. Used to measure pants and skirts size.</div>
+            <div class="vocab-ex">"I have a 27 waist." &nbsp;|&nbsp; "For pants, they first take a waist measurement."</div>
+          </div>
+        </div>
+        <div class="vocab-card">
+          <img class="vocab-card-img" src="https://images.unsplash.com/photo-1571513722275-4b41940f54b8?w=600&q=75" alt="A dressmaker taking hip measurements on a dress form mannequin" loading="lazy" onerror="this.style.display='none'">
+          <div class="vocab-card-body">
+            <div class="vocab-word">hip</div>
+            <div class="vocab-pos">noun</div>
+            <div class="vocab-def">The widest part of the body below the waist. Important for measuring pants, skirts, and jackets for women.</div>
+            <div class="vocab-ex">"They put the tape measure around the widest part — the hips." &nbsp;|&nbsp; "Bust, waist, and hips."</div>
+          </div>
+        </div>
+        <div class="vocab-card">
+          <img class="vocab-card-img" src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&q=75" alt="A close-up of a ruler showing inches and centimeters" loading="lazy" onerror="this.style.display='none'">
+          <div class="vocab-card-body">
+            <div class="vocab-word">inch / in.</div>
+            <div class="vocab-pos">noun · measurement</div>
+            <div class="vocab-def">A unit of measurement used in the US. 1 inch = 2.54 centimeters. 12 inches = 1 foot.</div>
+            <div class="vocab-ex">"A man 67 inches tall might wear a 15½–32 shirt." &nbsp;|&nbsp; "The tape measure is 60 inches long."</div>
+          </div>
+        </div>
+        <div class="vocab-card">
+          <img class="vocab-card-img" src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&q=75" alt="A ruler showing centimeter markings for measurement" loading="lazy" onerror="this.style.display='none'">
+          <div class="vocab-card-body">
+            <div class="vocab-word">centimeter / cm</div>
+            <div class="vocab-pos">noun · measurement</div>
+            <div class="vocab-def">A unit of measurement in the metric system. 1 cm = about 0.39 inches. 100 cm = 1 meter.</div>
+            <div class="vocab-ex">"1 in. = 2.54 cm" &nbsp;|&nbsp; "A tape measure is about 152 centimeters long."</div>
+          </div>
+        </div>
+        <div class="vocab-card">
+          <img class="vocab-card-img" src="https://images.unsplash.com/photo-1516762689617-e1cffcef479d?w=600&q=75" alt="Clothing tags showing S, M, L sizes on a rack of shirts" loading="lazy" onerror="this.style.display='none'">
+          <div class="vocab-card-body">
+            <div class="vocab-word">medium</div>
+            <div class="vocab-pos">adjective · noun</div>
+            <div class="vocab-def">A standard clothing size between small and large. Abbreviated as M.</div>
+            <div class="vocab-ex">"I think I usually wear a medium jacket." &nbsp;|&nbsp; "Do you have it in a medium size?"</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: SALES & DISCOUNTS -->
+    <div id="tv2" class="vtab-panel" style="display:none">
+      <div style="background:rgba(200,154,42,.1);border-left:4px solid var(--gold);border-radius:8px;padding:.75rem 1rem;margin-bottom:1.25rem;font-size:.85rem;color:var(--ink-light)">
+        <strong style="color:#9c7a1a">📌 Sales, Discounts &amp; Prices</strong> — Vocabulary from the coat store dialog and Clyde's Clothes Shop receipt.
+      </div>
+      <div class="vocab-grid">
+        <div class="vocab-card">
+          <img class="vocab-card-img" src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=600&q=75" alt="A retail store with bright SALE signs on clothing racks" loading="lazy" onerror="this.style.display='none'">
+          <div class="vocab-card-body">
+            <div class="vocab-word">sale / on sale</div>
+            <div class="vocab-pos">noun · adjective phrase</div>
+            <div class="vocab-def">A sale = a period when a store reduces prices. On sale = being sold at a reduced price.</div>
+            <div class="vocab-ex">"Our year-end sale started today." &nbsp;|&nbsp; "This coat just went on sale at 50% off."</div>
+          </div>
+        </div>
+        <div class="vocab-card">
+          <img class="vocab-card-img" src="https://images.unsplash.com/photo-1607082349566-187342175e2f?w=600&q=75" alt="Price tags showing a discount with the original and sale price" loading="lazy" onerror="this.style.display='none'">
+          <div class="vocab-card-body">
+            <div class="vocab-word">discount (n/v)</div>
+            <div class="vocab-pos">noun · verb</div>
+            <div class="vocab-def">Noun: a reduction in the original price. Verb: to reduce the price of something.</div>
+            <div class="vocab-ex">"Your sign says you're giving a discount of 50 percent." &nbsp;|&nbsp; "I doubt we'll discount our coats much more."</div>
+          </div>
+        </div>
+        <div class="vocab-card">
+          <img class="vocab-card-img" src="https://images.unsplash.com/photo-1518458028785-8fbcd101ebb9?w=600&q=75" alt="A large 50% OFF percent discount sign in a shop window" loading="lazy" onerror="this.style.display='none'">
+          <div class="vocab-card-body">
+            <div class="vocab-word">percent / %</div>
+            <div class="vocab-pos">noun · adverb</div>
+            <div class="vocab-def">One part in one hundred. Used to express discounts, taxes, and price changes.</div>
+            <div class="vocab-ex">"They're 40 percent off." &nbsp;|&nbsp; "50% off the regular price." &nbsp;|&nbsp; "6% sales tax."</div>
+          </div>
+        </div>
+        <div class="vocab-card">
+          <img class="vocab-card-img" src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600&q=75" alt="A calculator and tax forms on a desk representing sales tax" loading="lazy" onerror="this.style.display='none'">
+          <div class="vocab-card-body">
+            <div class="vocab-word">tax</div>
+            <div class="vocab-pos">noun</div>
+            <div class="vocab-def">An amount of money added to a price by the government. In the US, each state has its own sales tax.</div>
+            <div class="vocab-ex">"The state's sales tax is going up to 7.5%." &nbsp;|&nbsp; "I pay $30 in sales tax on a $500 coat."</div>
+          </div>
+        </div>
+        <div class="vocab-card">
+          <img class="vocab-card-img" src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&q=75" alt="Two people shaking hands after completing a good business deal" loading="lazy" onerror="this.style.display='none'">
+          <div class="vocab-card-body">
+            <div class="vocab-word">deal</div>
+            <div class="vocab-pos">noun</div>
+            <div class="vocab-def">A good price for something; an agreement that benefits both buyer and seller.</div>
+            <div class="vocab-ex">"We have some good deals at low prices." &nbsp;|&nbsp; "That's a very good deal!"</div>
+          </div>
+        </div>
+        <div class="vocab-card">
+          <img class="vocab-card-img" src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=600&q=75" alt="A customer and vendor negotiating price at an outdoor market" loading="lazy" onerror="this.style.display='none'">
+          <div class="vocab-card-body">
+            <div class="vocab-word">bargain (n/v)</div>
+            <div class="vocab-pos">noun · verb</div>
+            <div class="vocab-def">Noun: something sold at a very good low price. Verb: to negotiate a price with a seller.</div>
+            <div class="vocab-ex">"They are a bargain if you can sew." &nbsp;|&nbsp; "I usually don't bargain with customers."</div>
+          </div>
+        </div>
+        <div class="vocab-card">
+          <img class="vocab-card-img" src="https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=600&q=75" alt="Price reduction sticker showing reduced sale price on a product" loading="lazy" onerror="this.style.display='none'">
+          <div class="vocab-card-body">
+            <div class="vocab-word">reduce / decrease / increase</div>
+            <div class="vocab-pos">verbs</div>
+            <div class="vocab-def"><em>Reduce/decrease</em> = make smaller. <em>Increase</em> = make bigger. Used for prices, taxes, measurements.</div>
+            <div class="vocab-ex">"The store reduced its coat prices by 50%." &nbsp;|&nbsp; "The sales tax will increase from 6% to 7.5%."</div>
+          </div>
+        </div>
+        <div class="vocab-card">
+          <img class="vocab-card-img" src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=600&q=75" alt="A person at a cash register totaling the amount of a purchase" loading="lazy" onerror="this.style.display='none'">
+          <div class="vocab-card-body">
+            <div class="vocab-word">amount to (v)</div>
+            <div class="vocab-pos">phrasal verb</div>
+            <div class="vocab-def">To total a certain amount; to add up to.</div>
+            <div class="vocab-ex">"$250 plus 6 percent tax amounts to $265." &nbsp;|&nbsp; "The final price amounts to $75.25."</div>
+          </div>
+        </div>
+        <div class="vocab-card">
+          <img class="vocab-card-img" src="https://images.unsplash.com/photo-1572314493295-09c6d5ec3cdf?w=600&q=75" alt="A paper receipt from a clothing store with itemized purchases" loading="lazy" onerror="this.style.display='none'">
+          <div class="vocab-card-body">
+            <div class="vocab-word">receipt</div>
+            <div class="vocab-pos">noun</div>
+            <div class="vocab-def">A printed paper showing what was purchased, the price paid, and the date. Always keep it for returns.</div>
+            <div class="vocab-ex">"Let me give you a receipt for the sale." &nbsp;|&nbsp; "Please keep your receipt for returns and exchanges."</div>
+          </div>
+        </div>
+        <div class="vocab-card">
+          <img class="vocab-card-img" src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=600&q=75" alt="A clothing store display with FOR SALE signs on garments" loading="lazy" onerror="this.style.display='none'">
+          <div class="vocab-card-body">
+            <div class="vocab-word">for sale</div>
+            <div class="vocab-pos">phrase</div>
+            <div class="vocab-def">Available to be bought; offered at a price to any buyer.</div>
+            <div class="vocab-ex">"Your sign says you have coats for sale." &nbsp;|&nbsp; "This jacket is for sale at $250."</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: CLOTHING -->
+    <div id="tv3" class="vtab-panel" style="display:none">
+      <div style="background:rgba(42,125,125,.08);border-left:4px solid var(--teal);border-radius:8px;padding:.75rem 1rem;margin-bottom:1.25rem;font-size:.85rem;color:var(--ink-light)">
+        <strong style="color:var(--teal)">📌 Clothing Items &amp; Related Vocabulary</strong> — All clothing-related vocabulary from Lesson 3.
+      </div>
+      <div class="vocab-grid">
+        <div class="vocab-card">
+          <img class="vocab-card-img" src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=600&q=75" alt="A neatly folded pair of blue denim jeans" loading="lazy" onerror="this.style.display='none'">
+          <div class="vocab-card-body">
+            <div class="vocab-word">jeans</div>
+            <div class="vocab-pos">noun (plural)</div>
+            <div class="vocab-def">Pants made of denim (a strong cotton fabric). Usually blue. A very common casual clothing item.</div>
+            <div class="vocab-ex">"I'd like to buy a pair of blue jeans." &nbsp;|&nbsp; "We reduced them by 33%."</div>
+          </div>
+        </div>
+        <div class="vocab-card">
+          <img class="vocab-card-img" src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=600&q=75" alt="Colorful rolls of fabric and cloth in a textile shop" loading="lazy" onerror="this.style.display='none'">
+          <div class="vocab-card-body">
+            <div class="vocab-word">cloth / fabric</div>
+            <div class="vocab-pos">noun</div>
+            <div class="vocab-def">Material used to make clothes. <em>Fabric</em> is the general term; <em>cloth</em> is slightly more informal. Same meaning.</div>
+            <div class="vocab-ex">"They're made of beautiful cloth. The fabric is 100% wool." &nbsp;|&nbsp; "What fabric is this shirt?"</div>
+          </div>
+        </div>
+        <div class="vocab-card">
+          <img class="vocab-card-img" src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=600&q=75" alt="Clothing items on a sale rack with irregular or imperfect label" loading="lazy" onerror="this.style.display='none'">
+          <div class="vocab-card-body">
+            <div class="vocab-word">irregular</div>
+            <div class="vocab-pos">adjective</div>
+            <div class="vocab-def">In clothing: not the normal shape or size — has a small defect or imperfection. Sold at a large discount.</div>
+            <div class="vocab-ex">"All our coats are irregular. There's something wrong with every one." &nbsp;|&nbsp; "That's why they're 75% off."</div>
+          </div>
+        </div>
+        <div class="vocab-card">
+          <img class="vocab-card-img" src="https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=600&q=75" alt="A fitting room with curtains and a mirror in a clothing store" loading="lazy" onerror="this.style.display='none'">
+          <div class="vocab-card-body">
+            <div class="vocab-word">dressing room</div>
+            <div class="vocab-pos">noun</div>
+            <div class="vocab-def">A small private room in a clothing store where customers can try on clothes.</div>
+            <div class="vocab-ex">"We have a dressing room with mirrors in the back." &nbsp;|&nbsp; "May I use the dressing room?"</div>
+          </div>
+        </div>
+        <div class="vocab-card">
+          <img class="vocab-card-img" src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=600&q=75" alt="A customer trying on a jacket in a clothing store with mirrors" loading="lazy" onerror="this.style.display='none'">
+          <div class="vocab-card-body">
+            <div class="vocab-word">try on</div>
+            <div class="vocab-pos">phrasal verb · separable</div>
+            <div class="vocab-def">To put on a piece of clothing in a store to see if it fits and looks good.</div>
+            <div class="vocab-ex">"I'd like to try on this pair of slacks." &nbsp;|&nbsp; "Try one on." &nbsp;|&nbsp; "John tried them on."</div>
+          </div>
+        </div>
+        <div class="vocab-card">
+          <img class="vocab-card-img" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=75" alt="A matching pair of new sneakers placed side by side" loading="lazy" onerror="this.style.display='none'">
+          <div class="vocab-card-body">
+            <div class="vocab-word">pair (of)</div>
+            <div class="vocab-pos">noun</div>
+            <div class="vocab-def">Two matching items (socks, shoes) or one item made of two parts (pants, jeans, slacks).</div>
+            <div class="vocab-ex">"I'd like to buy a pair of jeans." &nbsp;|&nbsp; "He bought a pair of gold earrings."</div>
+          </div>
+        </div>
+        <div class="vocab-card">
+          <img class="vocab-card-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=75" alt="A tailor sewing fabric with a needle and thread by hand" loading="lazy" onerror="this.style.display='none'">
+          <div class="vocab-card-body">
+            <div class="vocab-word">sew</div>
+            <div class="vocab-pos">verb · sewed/sewn (irregular)</div>
+            <div class="vocab-def">To join pieces of fabric together using a needle and thread — or a sewing machine.</div>
+            <div class="vocab-ex">"They are a bargain if you can sew." &nbsp;|&nbsp; "A tailor can sew items to make them shorter or longer."</div>
+          </div>
+        </div>
+        <div class="vocab-card">
+          <img class="vocab-card-img" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&q=75" alt="Multiple clothing items arranged neatly on a store shelf" loading="lazy" onerror="this.style.display='none'">
+          <div class="vocab-card-body">
+            <div class="vocab-word">item</div>
+            <div class="vocab-pos">noun</div>
+            <div class="vocab-def">A single thing in a group or on a list. Used in shopping to mean one piece of clothing or merchandise.</div>
+            <div class="vocab-ex">"I need to buy several items of clothing." &nbsp;|&nbsp; "How many items did the customer buy?"</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: VERBS -->
+    <div id="tv4" class="vtab-panel" style="display:none">
+      <div style="background:rgba(200,75,49,.07);border-left:4px solid #c84b31;border-radius:8px;padding:.75rem 1rem;margin-bottom:1.25rem;font-size:.85rem;color:var(--ink-light)">
+        <strong style="color:#c84b31">📌 Key Verbs — including Irregular Forms</strong>
+      </div>
+      <div class="vocab-grid">
+        <div class="vocab-card">
+          <img class="vocab-card-img" src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600&q=75" alt="A well-fitted suit jacket being tried on in a boutique" loading="lazy" onerror="this.style.display='none'">
+          <div class="vocab-card-body">
+            <div class="vocab-word">fit → fit / fit</div>
+            <div class="vocab-pos">verb · IRREGULAR</div>
+            <div class="vocab-def">To be the right size for someone's body. All three forms are the same: fit / fit / fit.</div>
+            <div class="vocab-ex">"Does this jacket fit?" &nbsp;|&nbsp; "It fit perfectly yesterday." &nbsp;|&nbsp; "It has fit him well for years."</div>
+          </div>
+        </div>
+        <div class="vocab-card">
+          <img class="vocab-card-img" src="https://images.unsplash.com/photo-1594938298603-c8148c4b4545?w=600&q=75" alt="Close up of hands sewing fabric with needle and thread" loading="lazy" onerror="this.style.display='none'">
+          <div class="vocab-card-body">
+            <div class="vocab-word">sew → sewed / sewn</div>
+            <div class="vocab-pos">verb · irregular</div>
+            <div class="vocab-def">To join or repair fabric with a needle and thread. Past: sewed. Past participle: sewn.</div>
+            <div class="vocab-ex">"Can you sew?" &nbsp;|&nbsp; "She sewed the sleeve shorter." &nbsp;|&nbsp; "It was sewn by a professional tailor."</div>
+          </div>
+        </div>
+        <div class="vocab-card">
+          <img class="vocab-card-img" src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=600&q=75" alt="A cashier calculating the total amount at a retail counter" loading="lazy" onerror="this.style.display='none'">
+          <div class="vocab-card-body">
+            <div class="vocab-word">amount to</div>
+            <div class="vocab-pos">phrasal verb</div>
+            <div class="vocab-def">To total a specific sum when all parts are added together. Similar to: equals, adds up to, comes to.</div>
+            <div class="vocab-ex">"$250 plus 6% tax amounts to $265." &nbsp;|&nbsp; "How much does it amount to?"</div>
+          </div>
+        </div>
+        <div class="vocab-card">
+          <img class="vocab-card-img" src="https://images.unsplash.com/photo-1549921296-3b0f9a35af35?w=600&q=75" alt="A customer negotiating and bargaining price with a market vendor" loading="lazy" onerror="this.style.display='none'">
+          <div class="vocab-card-body">
+            <div class="vocab-word">bargain (v)</div>
+            <div class="vocab-pos">verb</div>
+            <div class="vocab-def">To negotiate a lower price with a seller. More common at flea markets and garage sales than in regular US stores.</div>
+            <div class="vocab-ex">"I usually don't bargain with customers." &nbsp;|&nbsp; "She bargained hard and got the coat for $40."</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 5: OTHER & FACILITATIVE -->
+    <div id="tv5" class="vtab-panel" style="display:none">
+      <div class="vocab-grid">
+        <div class="vocab-card">
+          <img class="vocab-card-img" src="https://images.unsplash.com/photo-1607082349566-187342175e2f?w=600&q=75" alt="Price comparison showing original price vs lower sale price" loading="lazy" onerror="this.style.display='none'">
+          <div class="vocab-card-body">
+            <div class="vocab-word">less</div>
+            <div class="vocab-pos">adverb/adjective</div>
+            <div class="vocab-def">A smaller amount or degree. Opposite of "more." Used with uncountable nouns and comparisons.</div>
+            <div class="vocab-ex">"That's 90% less than the department store price!" &nbsp;|&nbsp; "Less expensive than diamonds."</div>
+          </div>
+        </div>
+        <div class="vocab-card">
+          <img class="vocab-card-img" src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=600&q=75" alt="A large quantity of clothing items on store racks" loading="lazy" onerror="this.style.display='none'">
+          <div class="vocab-card-body">
+            <div class="vocab-word">much</div>
+            <div class="vocab-pos">adverb/adjective</div>
+            <div class="vocab-def">A large amount. Used with uncountable nouns and in comparisons with adjectives.</div>
+            <div class="vocab-ex">"I doubt we'll discount our coats much more." &nbsp;|&nbsp; "I don't use my sewing machine much."</div>
+          </div>
+        </div>
+        <div class="vocab-card">
+          <img class="vocab-card-img" src="https://images.unsplash.com/photo-1516762689617-e1cffcef479d?w=600&q=75" alt="A FREE sign on clothing items in a store promotion" loading="lazy" onerror="this.style.display='none'">
+          <div class="vocab-card-body">
+            <div class="vocab-word">free</div>
+            <div class="vocab-pos">adjective</div>
+            <div class="vocab-def">Without cost; no charge. Also: available without restriction.</div>
+            <div class="vocab-ex">"Alterations free of charge." &nbsp;|&nbsp; "If our tailor shortens the pant legs, that'll be free."</div>
+          </div>
+        </div>
+        <div class="vocab-card">
+          <img class="vocab-card-img" src="https://images.unsplash.com/photo-1518458028785-8fbcd101ebb9?w=600&q=75" alt="A special offer sign hanging in a retail clothing store" loading="lazy" onerror="this.style.display='none'">
+          <div class="vocab-card-body">
+            <div class="vocab-word">special</div>
+            <div class="vocab-pos">adjective</div>
+            <div class="vocab-def">Unusual, different from the ordinary. In shopping: offered at a special reduced price.</div>
+            <div class="vocab-ex">"We'll be able to find that special jacket that looks great on you." &nbsp;|&nbsp; "Special prices this week."</div>
+          </div>
+        </div>
+      </div>
+      <div style="background:var(--parchment);border-radius:8px;padding:1rem 1.25rem;margin-top:.5rem">
+        <strong style="color:var(--ink);font-size:.85rem;display:block;margin-bottom:.5rem">📋 Facilitative Vocabulary (recognition only)</strong>
+        <div style="display:flex;flex-wrap:wrap;gap:.4rem">
+          <span style="background:var(--white);border:1px solid var(--parchment);border-radius:100px;padding:.2rem .65rem;font-size:.8rem">alter / alteration</span>
+          <span style="background:var(--white);border:1px solid var(--parchment);border-radius:100px;padding:.2rem .65rem;font-size:.8rem">bust</span>
+          <span style="background:var(--white);border:1px solid var(--parchment);border-radius:100px;padding:.2rem .65rem;font-size:.8rem">collar</span>
+          <span style="background:var(--white);border:1px solid var(--parchment);border-radius:100px;padding:.2rem .65rem;font-size:.8rem">flea market</span>
+          <span style="background:var(--white);border:1px solid var(--parchment);border-radius:100px;padding:.2rem .65rem;font-size:.8rem">inseam</span>
+          <span style="background:var(--white);border:1px solid var(--parchment);border-radius:100px;padding:.2rem .65rem;font-size:.8rem">tailor</span>
+          <span style="background:var(--white);border:1px solid var(--parchment);border-radius:100px;padding:.2rem .65rem;font-size:.8rem">tape measure</span>
+          <span style="background:var(--white);border:1px solid var(--parchment);border-radius:100px;padding:.2rem .65rem;font-size:.8rem">recruit</span>
+          <span style="background:var(--white);border:1px solid var(--parchment);border-radius:100px;padding:.2rem .65rem;font-size:.8rem">percentage</span>
+          <span style="background:var(--white);border:1px solid var(--parchment);border-radius:100px;padding:.2rem .65rem;font-size:.8rem">distance</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 6: KEY STRUCTURES -->
+    <div id="tv6" class="vtab-panel" style="display:none">
+      <div style="background:rgba(124,61,142,.08);border-left:4px solid var(--accent);border-radius:8px;padding:.75rem 1rem;margin-bottom:1.25rem;font-size:.85rem;color:var(--ink-light)">
+        <strong style="color:var(--accent)">📐 Key Grammar Structures</strong> — Essential patterns for this lesson.
+      </div>
+      <div style="display:grid;gap:.6rem">
+        <div class="grammar-rule"><div class="rule-label">Verb + -er/-or → noun (person)</div><div class="pattern">Jack Smith drives a bus. → He's a bus driver.</div><div class="example">teach → teacher &nbsp;·&nbsp; collect → collector &nbsp;·&nbsp; instruct → instructor &nbsp;·&nbsp; build → builder</div></div>
+        <div class="grammar-rule"><div class="rule-label">Separable phrasal verb — noun position</div><div class="pattern">He turned on the radio. / He turned the radio on. (both correct)</div><div class="example">"John tried on two suits." OR "John tried two suits on." — both correct with a noun.</div></div>
+        <div class="grammar-rule"><div class="rule-label">Separable phrasal verb — pronoun position (FIXED)</div><div class="pattern">Pronoun MUST go between the two parts</div><div class="example">"He turned it on." ✓ &nbsp;·&nbsp; "He turned on it." ✗ — NEVER put pronoun after the particle.</div></div>
+        <div class="grammar-rule"><div class="rule-label">Reported speech — modals change</div><div class="pattern">Direct: may → Reported: might &nbsp;|&nbsp; can → could &nbsp;|&nbsp; am/is/are able to → was/were able to</div><div class="example">"I may still fly." → "He said he might still fly." &nbsp;|&nbsp; "I can go." → "He said he could go."</div></div>
+        <div class="grammar-rule"><div class="rule-label">Reported speech with said / told</div><div class="pattern">Subject + said (that) + clause &nbsp;|&nbsp; Subject + told + person + (that) + clause</div><div class="example">"He told me he might see me at 2 p.m." &nbsp;·&nbsp; "She said our teacher might not come."</div></div>
+        <div class="grammar-rule"><div class="rule-label">Language function — shopping</div><div class="pattern">May I help you? / I'd like to buy… / What's your size? / I'd like to try on…</div><div class="example">"May I help you?" → "Yes, I want to buy a pair of pants, but I don't know my size."</div></div>
+      </div>
+    </div>
+
+
+    <!-- VOCAB QUIZ -->
+    <div class="divider"></div>
+    <div class="sec-continue-wrap" id="vocab-quiz-top" style="border-top:none;margin-top:0;margin-bottom:1.5rem;justify-content:flex-start">
+      <button class="sec-continue-btn" onclick="document.getElementById('vocab-quiz-section').style.display='block';this.closest('.sec-continue-wrap').style.display='none';document.getElementById('vocab-quiz-section').scrollIntoView({behavior:'smooth'})">
+        ✏️ Continue to Vocabulary Quiz →
+      </button>
+    </div>
+    <div id="vocab-quiz-section" style="display:none">
+    <h3 style="font-size:1rem;font-weight:600;margin-bottom:1rem;color:var(--ink)">✏️ Vocabulary Quiz — Choose the correct answer</h3>
+    <div class="quiz-wrap">
+      <div class="quiz-item">
+        <div class="quiz-q">1. Harry looks at a price tag: $500. The store is having a 50% off sale. How much does the jacket cost now?</div>
+        <div class="quiz-options">
+          <button class="quiz-btn" onclick="checkQ(this,'wrong')">A) $400</button>
+          <button class="quiz-btn" onclick="checkQ(this,'correct')">B) $250</button>
+          <button class="quiz-btn" onclick="checkQ(this,'wrong')">C) $200</button>
+        </div>
+        <div class="quiz-feedback ok">✓ Correct! 50% off $500 = $500 ÷ 2 = $250. The coat was reduced by half.</div>
+        <div class="quiz-feedback no">✗ 50% off means you pay half. $500 ÷ 2 = $250.</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">2. "The coats are <em>irregular</em>." What does this mean?</div>
+        <div class="quiz-options">
+          <button class="quiz-btn" onclick="checkQ(this,'wrong')">A) The coats are very popular.</button>
+          <button class="quiz-btn" onclick="checkQ(this,'correct')">B) The coats have something wrong with them — a defect.</button>
+          <button class="quiz-btn" onclick="checkQ(this,'wrong')">C) The coats are made of an unusual material.</button>
+        </div>
+        <div class="quiz-feedback ok">✓ Correct! "Irregular" in clothing means not of a normal shape or size — there's something wrong, like sleeves that are too long.</div>
+        <div class="quiz-feedback no">✗ "Irregular" in clothing = something is wrong with them (a defect), so they are sold at a big discount.</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">3. A customer asks: "Could you help me? I'd like to ___ this pair of slacks." Which verb fits?</div>
+        <div class="quiz-options">
+          <button class="quiz-btn" onclick="checkQ(this,'wrong')">A) try</button>
+          <button class="quiz-btn" onclick="checkQ(this,'correct')">B) try on</button>
+          <button class="quiz-btn" onclick="checkQ(this,'wrong')">C) put on</button>
+        </div>
+        <div class="quiz-feedback ok">✓ Correct! In a store, you "try on" clothes to see if they fit. "Try" alone is incomplete here.</div>
+        <div class="quiz-feedback no">✗ In a store, the correct phrase is "try on" — "I'd like to try on these slacks."</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">4. In the US, body measurements for clothes are usually in ___.</div>
+        <div class="quiz-options">
+          <button class="quiz-btn" onclick="checkQ(this,'wrong')">A) centimeters</button>
+          <button class="quiz-btn" onclick="checkQ(this,'correct')">B) inches</button>
+          <button class="quiz-btn" onclick="checkQ(this,'wrong')">C) meters</button>
+        </div>
+        <div class="quiz-feedback ok">✓ Correct! In the US, body measurements are in inches. Most other countries use centimeters.</div>
+        <div class="quiz-feedback no">✗ The text says: "In the US, body measurements for clothes are usually in inches."</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">5. "$250 plus 6% sales tax ___ $265." Which verb correctly completes this sentence?</div>
+        <div class="quiz-options">
+          <button class="quiz-btn" onclick="checkQ(this,'wrong')">A) equals to</button>
+          <button class="quiz-btn" onclick="checkQ(this,'correct')">B) amounts to</button>
+          <button class="quiz-btn" onclick="checkQ(this,'wrong')">C) adds up</button>
+        </div>
+        <div class="quiz-feedback ok">✓ Correct! "Amounts to" = equals a total. "$250 plus 6% tax amounts to $265."</div>
+        <div class="quiz-feedback no">✗ The correct phrase is "amounts to" — it means the total comes to that price.</div>
+      </div>
+    </div>
+</div>
+</section>
+
+
+    <div class="sec-continue-wrap">
+      <button class="sec-back-btn" onclick="document.getElementById('vocab-quiz-section').style.display='none';document.getElementById('vocab-quiz-top').style.display='flex';window.scrollTo({top:0,behavior:'smooth'})">
+        ← Back to Vocabulary
+      </button>
+    </div>
+    </div>
+    <div class="panel-bottom-nav">
+      <span></span>
+      <button class="panel-nav-btn panel-home-btn" onclick="closePanel()">⊞ All Sections</button>
+      <button class="panel-nav-btn panel-nav-next" onclick="openPanel('grammar')">Next →</button>
+    </div>
+  </div>
+</div>
+
+<div class="section-panel" id="panel-grammar" role="dialog" aria-modal="true" aria-label="Grammar section">
+  <div class="panel-header">
+    <button class="panel-back-btn" onclick="closePanel()" aria-label="Go back to section list">
+      <span class="back-arrow">←</span> Back to Sections
+    </button>
+    <div class="panel-header-title">
+      <span class="panel-header-icon">⚙️</span>
+      <span>Grammar</span>
+    </div>
+    <button class="panel-close-x" onclick="closePanel()" aria-label="Close panel">✕</button>
+  </div>
+  <div class="panel-body" id="panel-body-grammar">
+
+<div class="ps-intro">
+  <div class="ps-objectives">
+    <div class="ps-intro-label">🎯 Objectives — Grammar</div>
+    <div class="ps-obj-grid">
+      <div class="ps-obj-card"><span class="ps-obj-icon">🔧</span><span>Add <strong>-er / -or</strong> to verbs to make nouns: <em>teach → teacher, drive → driver, collect → collector</em></span></div>
+      <div class="ps-obj-card"><span class="ps-obj-icon">🗣️</span><span>Use <strong>reported speech with modals</strong>: <em>may → might, can → could, am able to → was able to</em></span></div>
+      <div class="ps-obj-card"><span class="ps-obj-icon">↕️</span><span>Use <strong>separable phrasal verbs</strong> correctly — pronoun MUST go between the two parts</span></div>
+      <div class="ps-obj-card"><span class="ps-obj-icon">✅</span><span>Distinguish noun vs pronoun position: <em>"Turn on the radio" / "Turn it on"</em></span></div>
+    </div>
+  </div>
+  <div class="ps-warmup">
+    <div class="ps-intro-label">💬 Warm-Up</div>
+    <div class="ps-warmup-questions">
+      <div class="ps-wq"><span class="ps-wq-num">1</span><p>What do you call a person who teaches? A person who drives? Can you guess the rule already?</p></div>
+      <div class="ps-wq"><span class="ps-wq-num">2</span><p>Your friend says "I can come to the party." How do you tell someone else what your friend said?</p></div>
+      <div class="ps-wq"><span class="ps-wq-num">3</span><p>Think of 3 phrasal verbs you know (e.g. <em>turn on, wake up, pick up</em>). Can you use them in sentences?</p></div>
+    </div>
+    <div class="ps-quick-think">⚡ <strong>Quick Think:</strong> "She said she <em>can / could</em> help me." — Which is correct in reported speech?</div>
+  </div>
+</div>
+
+    <!-- ══════════════════════ GRAMMAR ══ -->
+<section class="lesson-section" id="grammar-section">
+  <div class="container">
+    <div class="section-label">⚙️ Grammar</div>
+    <h2 class="section-title">Three Grammar Points</h2>
+    <p class="section-sub">Verb + -er/-or → nouns · Modals in reported speech · Separable phrasal verbs</p>
+
+    <img class="section-img"
+      src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=900&q=80"
+      alt="An adult student studying grammar exercises in a notebook with a pen at a clean desk">
+
+    <!-- GRAMMAR 1: verb + er/or -->
+    <div class="grammar-box">
+      <h3>1. A person who teaches is a teacher — Verb + <em>-er / -or</em></h3>
+      <p class="text-sm text-muted" style="margin-bottom:1rem">Adding <strong>-er</strong> or <strong>-or</strong> to a verb creates a noun that means <em>"a person who does this"</em> or <em>"a thing that does this."</em> The first noun in a compound noun is always <strong>singular</strong>.</p>
+      <div class="grammar-rule">
+        <div class="rule-label">Pattern — Person</div>
+        <div class="pattern">Verb + -er/-or = noun (one who does this)</div>
+        <div class="example">teach → teacher &nbsp;·&nbsp; serve → server &nbsp;·&nbsp; drive → driver &nbsp;·&nbsp; collect → collector</div>
+      </div>
+      <div class="grammar-rule">
+        <div class="rule-label">Pattern — Thing</div>
+        <div class="pattern">Verb + -er = noun (something that does this)</div>
+        <div class="example">make coffee → coffee maker &nbsp;·&nbsp; open cans → can opener &nbsp;·&nbsp; dry hair → hair dryer</div>
+      </div>
+      <table class="grammar-table">
+        <tr><th>Verb</th><th>→</th><th>Noun (-er / -or)</th><th>Example sentence</th></tr>
+        <tr><td>teach</td><td>→</td><td>teacher</td><td>A person who teaches is a teacher.</td></tr>
+        <tr><td>drive</td><td>→</td><td>driver</td><td>Ken drives a truck. He's a truck driver.</td></tr>
+        <tr><td>carry</td><td>→</td><td>carrier</td><td>Lora carries the mail. She's a mail carrier.</td></tr>
+        <tr><td>instruct</td><td>→</td><td>instructor</td><td>Julie instructs children. She's an instructor.</td></tr>
+        <tr><td>collect</td><td>→</td><td>collector</td><td>A stamp collector collects stamps.</td></tr>
+        <tr><td>build</td><td>→</td><td>builder</td><td>He builds houses. He's a builder.</td></tr>
+        <tr><td>manage</td><td>→</td><td>manager</td><td>She manages a bank. She's a bank manager.</td></tr>
+        <tr><td>begin</td><td>→</td><td>beginner</td><td>Al just began learning French. He's a beginner.</td></tr>
+      </table>
+      <div style="background:rgba(200,75,49,.07);border-radius:8px;padding:.75rem 1rem;font-size:.85rem;color:var(--ink-light)">
+        ⚠️ <strong>Note:</strong> There is no fixed rule for when to use <em>-er</em> vs <em>-or</em>. Learn each word as you encounter it. Most use <em>-er</em>; common <em>-or</em> words include: <em>collector, visitor, instructor, operator, educator, guarantor, sailor.</em>
+      </div>
+    </div>
+
+    <!-- Grammar 1 quiz -->
+    <div class="sec-continue-wrap" id="g1-continue" style="border-top:none;margin-top:.5rem;margin-bottom:1.25rem;justify-content:flex-start">
+      <button class="sec-continue-btn" onclick="document.getElementById('g1-ex').style.display='block';this.closest('.sec-continue-wrap').style.display='none';document.getElementById('g1-ex').scrollIntoView({behavior:'smooth'})">
+        ✏️ Continue to Exercise 1 →
+      </button>
+    </div>
+    <div id="g1-ex" style="display:none">
+    <h3 style="font-size:1rem;font-weight:600;margin-bottom:1rem;color:var(--ink)">✏️ Exercise 1 — Form a noun with -er or -or</h3>
+    <div class="fillblank-wrap" id="er_wrap">
+      <div class="fillblank-item"><span>1. Ken drives a truck. He's a truck</span><input class="fill-input" id="er1" placeholder="___" style="width:100px"><span>.</span></div>
+      <div class="fillblank-item"><span>2. This appliance washes dishes. It's a</span><input class="fill-input" id="er2" placeholder="___" style="width:140px"><span>.</span></div>
+      <div class="fillblank-item"><span>3. Julie instructs children. She's an</span><input class="fill-input" id="er3" placeholder="___" style="width:110px"><span>.</span></div>
+      <div class="fillblank-item"><span>4. This tool sharpens pencils. It's a pencil</span><input class="fill-input" id="er4" placeholder="___" style="width:120px"><span>.</span></div>
+      <div class="fillblank-item"><span>5. Mark builds houses. He's a</span><input class="fill-input" id="er5" placeholder="___" style="width:90px"><span>.</span></div>
+    </div>
+    <button class="check-btn" onclick="checkEr()">Check Answers</button>
+
+    <div class="sec-continue-wrap">
+      <button class="sec-back-btn" onclick="document.getElementById('g1-ex').style.display='none';document.getElementById('g1-continue').style.display='flex';document.getElementById('g1-continue').scrollIntoView({behavior:'smooth'})">
+        ← Back to Grammar 1
+      </button>
+    </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- GRAMMAR 2: REPORTED SPEECH WITH MODALS -->
+    <div class="grammar-box">
+      <h3>2. Modals in Reported Speech</h3>
+      <p class="text-sm text-muted" style="margin-bottom:1rem">When you report what someone said, some modals <strong>must change</strong>. Pronouns and possessive adjectives may also change.</p>
+      <table class="grammar-table">
+        <tr><th>Direct Speech (what was said)</th><th>→</th><th>Reported Speech (what you report)</th></tr>
+        <tr><td>"I <strong>may</strong> still fly."</td><td>→</td><td>He said he <strong>might</strong> still fly.</td></tr>
+        <tr><td>"I <strong>might</strong> go."</td><td>→</td><td>She said she <strong>might</strong> go.</td></tr>
+        <tr><td>"You <strong>can</strong> go to the library."</td><td>→</td><td>He said I <strong>could</strong> go to the library.</td></tr>
+        <tr><td>"I <strong>could</strong> leave early."</td><td>→</td><td>She said she <strong>could</strong> leave early.</td></tr>
+        <tr><td>"I <strong>couldn't</strong> take a break."</td><td>→</td><td>She said she <strong>couldn't</strong> take a break.</td></tr>
+        <tr><td>"I <strong>am able to</strong> run fast."</td><td>→</td><td>He said he <strong>was able to</strong> run fast.</td></tr>
+        <tr><td>"They <strong>are able to</strong> do anything."</td><td>→</td><td>He said they <strong>were able to</strong> do anything.</td></tr>
+      </table>
+      <div class="grammar-rule">
+        <div class="rule-label">Key rule</div>
+        <div class="pattern">said (that) … / told + person + (that) …</div>
+        <div class="example">"He told me he might see me at 2 p.m." &nbsp;·&nbsp; "She said our teacher might not come." &nbsp;·&nbsp; "He told us that we might want to wait."</div>
+      </div>
+    </div>
+
+    <!-- Grammar 2 quiz -->
+    <div class="sec-continue-wrap" id="g2-continue" style="border-top:none;margin-top:.5rem;margin-bottom:1.25rem;justify-content:flex-start">
+      <button class="sec-continue-btn" onclick="document.getElementById('g2-ex').style.display='block';this.closest('.sec-continue-wrap').style.display='none';document.getElementById('g2-ex').scrollIntoView({behavior:'smooth'})">
+        ✏️ Continue to Exercise 2 →
+      </button>
+    </div>
+    <div id="g2-ex" style="display:none">
+    <h3 style="font-size:1rem;font-weight:600;margin-bottom:1rem;color:var(--ink)">✏️ Exercise 2 — Reported speech with modals</h3>
+    <div class="quiz-wrap">
+      <div class="quiz-item">
+        <div class="quiz-q">George says: "We might go out tonight." → What do you report?</div>
+        <div class="quiz-options">
+          <button class="quiz-btn" onclick="checkQ(this,'wrong')">A) He told me that we may go out tonight.</button>
+          <button class="quiz-btn" onclick="checkQ(this,'correct')">B) He told me that they might go out tonight.</button>
+          <button class="quiz-btn" onclick="checkQ(this,'wrong')">C) He told me that they can go out tonight.</button>
+        </div>
+        <div class="quiz-feedback ok">✓ Correct! "Might" stays as "might." "We" changes to "they" (George + others, not you).</div>
+        <div class="quiz-feedback no">✗ "Might" stays as "might" in reported speech. Also, "we" → "they" when reporting what someone else said.</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">Lt Lash says: "Sergeant, you can leave early." → You report to another person:</div>
+        <div class="quiz-options">
+          <button class="quiz-btn" onclick="checkQ(this,'wrong')">A) She said I can leave early.</button>
+          <button class="quiz-btn" onclick="checkQ(this,'correct')">B) She said I could leave early.</button>
+          <button class="quiz-btn" onclick="checkQ(this,'wrong')">C) She told me I may leave early.</button>
+        </div>
+        <div class="quiz-feedback ok">✓ Correct! Direct speech "can" → reported speech "could." This is the required modal change.</div>
+        <div class="quiz-feedback no">✗ "Can" changes to "could" in reported speech. "She said I could leave early."</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">Harvey says: "I'm not able to play because my foot hurts." → Report this:</div>
+        <div class="quiz-options">
+          <button class="quiz-btn" onclick="checkQ(this,'wrong')">A) He said he isn't able to play.</button>
+          <button class="quiz-btn" onclick="checkQ(this,'correct')">B) He said he wasn't able to play because his foot hurt.</button>
+          <button class="quiz-btn" onclick="checkQ(this,'wrong')">C) He told that he can't play.</button>
+        </div>
+        <div class="quiz-feedback ok">✓ Correct! "Am not able to" → "wasn't able to." Also: "my foot hurts" → "his foot hurt" (pronoun and verb change).</div>
+        <div class="quiz-feedback no">✗ "am/is/are able to" changes to "was/were able to" in reported speech. Also change "my" → "his."</div>
+      </div>
+    </div>
+
+    <div class="sec-continue-wrap">
+      <button class="sec-back-btn" onclick="document.getElementById('g2-ex').style.display='none';document.getElementById('g2-continue').style.display='flex';document.getElementById('g2-continue').scrollIntoView({behavior:'smooth'})">
+        ← Back to Grammar 2
+      </button>
+    </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- GRAMMAR 3: SEPARABLE PHRASAL VERBS -->
+    <div class="grammar-box">
+      <h3>3. Separable Phrasal Verbs</h3>
+      <p class="text-sm text-muted" style="margin-bottom:1rem">A separable phrasal verb has TWO parts. With a <strong>noun</strong>, the noun can go before OR after the particle. With a <strong>pronoun</strong>, the pronoun MUST go between the two parts.</p>
+      <div class="grammar-rule">
+        <div class="rule-label">With a NOUN — two positions are possible</div>
+        <div class="pattern">He turned on the radio. ✓ &nbsp;|&nbsp; He turned the radio on. ✓</div>
+        <div class="example">Both are correct when the object is a noun.</div>
+      </div>
+      <div class="grammar-rule" style="border-left-color:var(--wrong)">
+        <div class="rule-label" style="color:var(--wrong)">With a PRONOUN — ONLY between the two parts</div>
+        <div class="pattern">He turned it on. ✓ &nbsp;|&nbsp; He turned on it. ✗</div>
+        <div class="example">NEVER put the pronoun after the particle — this is ALWAYS wrong.</div>
+      </div>
+      <table class="grammar-table">
+        <tr><th>Phrasal Verb</th><th>Meaning</th><th>Example with noun</th><th>Example with pronoun</th></tr>
+        <tr><td>try on</td><td>test clothing for fit</td><td>Try on this coat. / Try this coat on.</td><td>Try it on.</td></tr>
+        <tr><td>turn on</td><td>start an appliance</td><td>Turn on the radio. / Turn the radio on.</td><td>Turn it on.</td></tr>
+        <tr><td>turn off</td><td>stop an appliance</td><td>Turn off the lights. / Turn the lights off.</td><td>Turn them off.</td></tr>
+        <tr><td>pick up</td><td>collect / give a ride</td><td>Pick up your sister. / Pick your sister up.</td><td>Pick her up.</td></tr>
+        <tr><td>put on</td><td>place clothing on body</td><td>Put on your shoes. / Put your shoes on.</td><td>Put them on.</td></tr>
+        <tr><td>take off</td><td>remove clothing</td><td>Take off your shoes. / Take your shoes off.</td><td>Take them off.</td></tr>
+        <tr><td>hang up</td><td>put on a hanger</td><td>Hang up your clothes. / Hang your clothes up.</td><td>Hang them up.</td></tr>
+        <tr><td>write down</td><td>record in writing</td><td>Write down the address. / Write the address down.</td><td>Write it down.</td></tr>
+        <tr><td>turn down</td><td>refuse an offer</td><td>Turn down the job. / Turn the job down.</td><td>Turn it down.</td></tr>
+        <tr><td>do over</td><td>do again</td><td>Do over the homework. / Do the homework over.</td><td>Do it over.</td></tr>
+        <tr><td>wake up</td><td>stop sleeping</td><td>Wake up the baby. / Wake the baby up.</td><td>Wake her up.</td></tr>
+        <tr><td>look up</td><td>find in a reference</td><td>Look up the number. / Look the number up.</td><td>Look it up.</td></tr>
+      </table>
+    </div>
+
+    <!-- Grammar 3 quiz -->
+    <div class="sec-continue-wrap" id="g3-continue" style="border-top:none;margin-top:.5rem;margin-bottom:1.25rem;justify-content:flex-start">
+      <button class="sec-continue-btn" onclick="document.getElementById('g3-ex').style.display='block';this.closest('.sec-continue-wrap').style.display='none';document.getElementById('g3-ex').scrollIntoView({behavior:'smooth'})">
+        ✏️ Continue to Exercise 3 →
+      </button>
+    </div>
+    <div id="g3-ex" style="display:none">
+    <h3 style="font-size:1rem;font-weight:600;margin-bottom:1rem;color:var(--ink)">✏️ Exercise 3 — Separable phrasal verbs with pronouns</h3>
+    <div class="quiz-wrap">
+      <div class="quiz-item">
+        <div class="quiz-q">1. "The student took out his book." → Replace with a pronoun:</div>
+        <div class="quiz-options">
+          <button class="quiz-btn" onclick="checkQ(this,'wrong')">A) He took out it.</button>
+          <button class="quiz-btn" onclick="checkQ(this,'correct')">B) He took it out.</button>
+          <button class="quiz-btn" onclick="checkQ(this,'wrong')">C) He it took out.</button>
+        </div>
+        <div class="quiz-feedback ok">✓ Correct! Pronoun goes BETWEEN the two parts: "He took <strong>it</strong> out."</div>
+        <div class="quiz-feedback no">✗ The pronoun must go BETWEEN the two parts of the verb: "He took <strong>it</strong> out."</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">2. Which sentence is CORRECT?</div>
+        <div class="quiz-options">
+          <button class="quiz-btn" onclick="checkQ(this,'wrong')">A) Jack didn't look up it.</button>
+          <button class="quiz-btn" onclick="checkQ(this,'correct')">B) Jack didn't look it up.</button>
+          <button class="quiz-btn" onclick="checkQ(this,'wrong')">C) Jack didn't it look up.</button>
+        </div>
+        <div class="quiz-feedback ok">✓ Correct! "Jack didn't look it up." — pronoun "it" goes between "look" and "up."</div>
+        <div class="quiz-feedback no">✗ With a pronoun, NEVER put it after the particle. "Jack didn't look <strong>it</strong> up." is correct.</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">3. "Tim will wake up the baby." → Replace "the baby" with a pronoun:</div>
+        <div class="quiz-options">
+          <button class="quiz-btn" onclick="checkQ(this,'wrong')">A) Tim will wake up her.</button>
+          <button class="quiz-btn" onclick="checkQ(this,'correct')">B) Tim will wake her up.</button>
+          <button class="quiz-btn" onclick="checkQ(this,'wrong')">C) Tim will her wake up.</button>
+        </div>
+        <div class="quiz-feedback ok">✓ Correct! "Tim will wake her up." — pronoun goes between "wake" and "up."</div>
+        <div class="quiz-feedback no">✗ Pronoun between the two parts: "Tim will wake <strong>her</strong> up."</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">4. "She hung them up." ← Which sentence does this come from?</div>
+        <div class="quiz-options">
+          <button class="quiz-btn" onclick="checkQ(this,'wrong')">A) She hung up the radio.</button>
+          <button class="quiz-btn" onclick="checkQ(this,'correct')">B) She hung up her clothes.</button>
+          <button class="quiz-btn" onclick="checkQ(this,'wrong')">C) She hung up the television.</button>
+        </div>
+        <div class="quiz-feedback ok">✓ Correct! "She hung up her clothes." → "her clothes" (plural feminine) → "them." → "She hung them up."</div>
+        <div class="quiz-feedback no">✗ "Them" = plural. "Her clothes" is plural → "She hung them up." Radio and TV are singular → "it."</div>
+      </div>
+    </div>
+</div>
+</section>
+
+
+    <div class="sec-continue-wrap">
+      <button class="sec-back-btn" onclick="document.getElementById('g3-ex').style.display='none';document.getElementById('g3-continue').style.display='flex';document.getElementById('g3-continue').scrollIntoView({behavior:'smooth'})">
+        ← Back to Grammar 3
+      </button>
+    </div>
+    </div>
+
+    <div class="panel-bottom-nav">
+      <button class="panel-nav-btn" onclick="openPanel('vocab')">← Previous</button>
+      <button class="panel-nav-btn panel-home-btn" onclick="closePanel()">⊞ All Sections</button>
+      <button class="panel-nav-btn panel-nav-next" onclick="openPanel('listen')">Next →</button>
+    </div>
+  </div>
+</div>
+
+<div class="section-panel" id="panel-listen" role="dialog" aria-modal="true" aria-label="Listening section">
+  <div class="panel-header">
+    <button class="panel-back-btn" onclick="closePanel()" aria-label="Go back to section list">
+      <span class="back-arrow">←</span> Back to Sections
+    </button>
+    <div class="panel-header-title">
+      <span class="panel-header-icon">🎧</span>
+      <span>Listening</span>
+    </div>
+    <button class="panel-close-x" onclick="closePanel()" aria-label="Close panel">✕</button>
+  </div>
+  <div class="panel-body" id="panel-body-listen">
+
+<div class="ps-intro">
+  <div class="ps-objectives">
+    <div class="ps-intro-label">🎯 Objectives — Listening</div>
+    <div class="ps-obj-grid">
+      <div class="ps-obj-card"><span class="ps-obj-icon">📝</span><span>Listen to a short text (60–150 words) and <strong>identify its topic</strong> in one word or phrase</span></div>
+      <div class="ps-obj-card"><span class="ps-obj-icon">🔍</span><span>Listen and <strong>select the type of information</strong> in a text (instructions, descriptions, advice, etc.)</span></div>
+      <div class="ps-obj-card"><span class="ps-obj-icon">🗂️</span><span>Understand a <strong>clothing store dialog</strong> and answer comprehension questions</span></div>
+    </div>
+  </div>
+  <div class="ps-warmup">
+    <div class="ps-intro-label">💬 Warm-Up</div>
+    <div class="ps-warmup-questions">
+      <div class="ps-wq"><span class="ps-wq-num">1</span><p>When you hear English, do you try to understand every word — or the main idea? Which strategy is better for fluency?</p></div>
+      <div class="ps-wq"><span class="ps-wq-num">2</span><p>If someone tells you a paragraph is about "tennis clothes" — what information do you expect to hear?</p></div>
+    </div>
+    <div class="ps-quick-think">⚡ <strong>Quick Think:</strong> What is the "topic" of a paragraph? Is it a full sentence or a short phrase?</div>
+  </div>
+</div>
+
+    <!-- ══════════════════════ LISTENING ══ -->
+<section class="lesson-section" id="listening-section">
+  <div class="container">
+    <div class="section-label">🎧 Listening</div>
+    <h2 class="section-title">Listen for Topic & Information Type</h2>
+    <p class="section-sub">Upload the B13L3 audio files, or use the scripts to practice with a partner.</p>
+
+    <img class="section-img"
+      src="https://images.unsplash.com/photo-1590736969955-71cc94901144?w=900&q=80"
+      alt="A learner wearing headphones listening carefully in a language laboratory with a notebook open">
+
+    <div class="listen-block">
+      <div class="listen-header">
+        <div class="listen-icon">🎧</div>
+        <div>
+          <div class="listen-title">B13L3 #1 — Listen and Write the Topic</div>
+          <div class="listen-sub">Upload your audio file · B13L3 #3 also available below</div>
+        </div>
+      </div>
+
+      <div class="upload-zone" id="uploadZone">
+        <input type="file" id="audioFileInput" accept="audio/*" onchange="handleAudioUpload(this)">
+        <div class="upload-icon">📂</div>
+        <div class="upload-label">Click or drag & drop your audio file here</div>
+        <div class="upload-hint">Accepted: MP3 · WAV · OGG · M4A · Max 50 MB</div>
+        <div class="upload-name" id="uploadName"></div>
+      </div>
+
+      <audio id="realAudio"></audio>
+      <div class="audio-player-ui">
+        <button class="play-btn" id="playBtn" onclick="togglePlay()">▶</button>
+        <div class="audio-info">
+          <div class="audio-track" id="trackName">No file loaded — upload above or use the script</div>
+          <div class="audio-note" id="trackNote">Supported: MP3 · WAV · OGG · M4A</div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-bar" id="progressBar" onclick="seekAudio(event)"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="time-display" id="timeDisplay">0:00 / 0:00</div>
+        </div>
+      </div>
+
+      <div class="save-bar">
+        <div>
+          <div class="save-bar-info">💾 Save your audio selection and listening notes</div>
+          <div class="save-status" id="audioSaveStatus"></div>
+        </div>
+        <button class="save-changes-btn" onclick="saveListeningChanges()">💾 Save Changes</button>
+      </div>
+
+      <button class="script-toggle" onclick="toggleScript()">📄 Show / Hide Listening Scripts</button>
+      <div class="script-box" id="scriptBox">
+        <p><span class="sp">Exercise D — Write the Topic (B13L3 #1)</span></p>
+        <p>Listen to each short paragraph and write its topic — the subject of the paragraph in one word or phrase.</p>
+        <p style="margin-top:.5rem"><strong style="color:rgba(255,255,255,.9)">Paragraph 1:</strong> A lost child</p>
+        <p><strong style="color:rgba(255,255,255,.9)">Paragraph 2:</strong> Tennis clothes</p>
+        <p><strong style="color:rgba(255,255,255,.9)">Paragraph 3:</strong> Mountain climbing</p>
+        <p style="margin-top:.75rem"><span class="sp">Exercise G — Types of Information (B13L3 #3)</span></p>
+        <p><strong style="color:rgba(255,255,255,.9)">Text 1:</strong> A class about clothes: rules about what to wear, the cost of the classes, and instructions for signing up.</p>
+        <p><strong style="color:rgba(255,255,255,.9)">Text 2:</strong> Shopping for bargains: descriptions of American flea markets and garage sales, and advice about where to find good deals.</p>
+      </div>
+    </div>
+
+    <!-- Listening notes -->
+    <div style="background:var(--white);border-radius:var(--radius);padding:1.25rem;border:1px solid var(--parchment);margin-bottom:1.5rem">
+      <h4 style="font-size:.85rem;font-weight:600;color:var(--ink);margin-bottom:.6rem">📝 Your Listening Notes</h4>
+      <textarea class="writing-area" id="listeningNotes" placeholder="Write the topic of each paragraph you hear… or notes about the dialog…" style="min-height:80px" oninput="markUnsaved()"></textarea>
+    </div>
+
+    <div class="sec-continue-wrap" id="listen-continue" style="border-top:none;margin-top:0;margin-bottom:1.25rem;justify-content:flex-start">
+      <button class="sec-continue-btn" onclick="document.getElementById('listen-comp').style.display='block';this.closest('.sec-continue-wrap').style.display='none';document.getElementById('listen-comp').scrollIntoView({behavior:'smooth'})">
+        🎧 Continue to Listening Comprehension →
+      </button>
+    </div>
+    <div id="listen-comp" style="display:none">
+    <!-- Listening comprehension -->
+    <h3 style="font-size:1rem;font-weight:600;margin-bottom:1rem;color:var(--ink)">Listening Comprehension</h3>
+    <div class="quiz-wrap">
+      <div class="quiz-item">
+        <div class="quiz-q">1. In Exercise D, the topic of Paragraph 2 is:</div>
+        <div class="quiz-options">
+          <button class="quiz-btn" onclick="checkQ(this,'wrong')">A) a lost child</button>
+          <button class="quiz-btn" onclick="checkQ(this,'correct')">B) tennis clothes</button>
+          <button class="quiz-btn" onclick="checkQ(this,'wrong')">C) mountain climbing</button>
+        </div>
+        <div class="quiz-feedback ok">✓ Correct! Paragraph 2 is about tennis clothes.</div>
+        <div class="quiz-feedback no">✗ Paragraph 1 = a lost child; Paragraph 2 = tennis clothes; Paragraph 3 = mountain climbing.</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">2. In Exercise G, what types of information are in Text 2?</div>
+        <div class="quiz-options">
+          <button class="quiz-btn" onclick="checkQ(this,'wrong')">A) directions to the market and descriptions of American garages</button>
+          <button class="quiz-btn" onclick="checkQ(this,'correct')">B) information about places with bargains and advice about flea markets and garage sales</button>
+          <button class="quiz-btn" onclick="checkQ(this,'wrong')">C) instructions for signing up and rules about clothes</button>
+        </div>
+        <div class="quiz-feedback ok">✓ Correct! Text 2 has information about places with bargains (c) and advice about flea markets and garage sales (d).</div>
+        <div class="quiz-feedback no">✗ Text 2 answers: c) information about places with bargains + d) advice about flea markets and garage sales.</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">3. What does a good topic tell you about a paragraph?</div>
+        <div class="quiz-options">
+          <button class="quiz-btn" onclick="checkQ(this,'wrong')">A) the opinion of the writer</button>
+          <button class="quiz-btn" onclick="checkQ(this,'correct')">B) the subject — expressed as a word or phrase</div>
+          <button class="quiz-btn" onclick="checkQ(this,'wrong')">C) all the details in the paragraph</button>
+        </div>
+        <div class="quiz-feedback ok">✓ Correct! A topic is the subject of the paragraph — a word or phrase, NOT a complete sentence with all details.</div>
+        <div class="quiz-feedback no">✗ A topic is the subject of the paragraph: one word or phrase. Not the opinion, not all details.</div>
+      </div>
+    </div>
+</div>
+</section>
+
+
+    <div class="sec-continue-wrap">
+      <button class="sec-back-btn" onclick="document.getElementById('listen-comp').style.display='none';document.getElementById('listen-continue').style.display='flex';document.getElementById('listen-continue').scrollIntoView({behavior:'smooth'})">
+        ← Back to Audio Player
+      </button>
+    </div>
+    </div>
+
+    <div class="panel-bottom-nav">
+      <button class="panel-nav-btn" onclick="openPanel('grammar')">← Previous</button>
+      <button class="panel-nav-btn panel-home-btn" onclick="closePanel()">⊞ All Sections</button>
+      <button class="panel-nav-btn panel-nav-next" onclick="openPanel('reading')">Next →</button>
+    </div>
+  </div>
+</div>
+
+<div class="section-panel" id="panel-reading" role="dialog" aria-modal="true" aria-label="Reading section">
+  <div class="panel-header">
+    <button class="panel-back-btn" onclick="closePanel()" aria-label="Go back to section list">
+      <span class="back-arrow">←</span> Back to Sections
+    </button>
+    <div class="panel-header-title">
+      <span class="panel-header-icon">📄</span>
+      <span>Reading</span>
+    </div>
+    <button class="panel-close-x" onclick="closePanel()" aria-label="Close panel">✕</button>
+  </div>
+  <div class="panel-body" id="panel-body-reading">
+
+<div class="ps-intro">
+  <div class="ps-objectives">
+    <div class="ps-intro-label">🎯 Objectives — Reading</div>
+    <div class="ps-obj-grid">
+      <div class="ps-obj-card"><span class="ps-obj-icon">🔮</span><span>Read a <strong>title</strong> and predict what information will appear in the text before reading</span></div>
+      <div class="ps-obj-card"><span class="ps-obj-icon">❓</span><span>Select which <strong>questions</strong> a text with a given title is likely to answer</span></div>
+      <div class="ps-obj-card"><span class="ps-obj-icon">🧾</span><span><strong>Scan a store receipt</strong> to find specific information: items, discounts, tax, total</span></div>
+    </div>
+  </div>
+  <div class="ps-warmup">
+    <div class="ps-intro-label">💬 Warm-Up</div>
+    <div class="ps-warmup-questions">
+      <div class="ps-wq"><span class="ps-wq-num">1</span><p>Before you read an article, do you look at the title? How does knowing the title help you understand the text?</p></div>
+      <div class="ps-wq"><span class="ps-wq-num">2</span><p>If you see a receipt from a store, what information do you expect to find on it?</p></div>
+    </div>
+    <div class="ps-quick-think">⚡ <strong>Quick Think:</strong> Title: "Healthy Eating Habits." What topics would you expect in this text — prices, food types, exercise, or restaurants?</div>
+  </div>
+</div>
+
+    <!-- ══════════════════════ READING ══ -->
+<section class="lesson-section" id="reading-section">
+  <div class="container">
+    <div class="section-label">📄 Reading</div>
+    <h2 class="section-title">Using Titles + Reading a Store Receipt</h2>
+    <p class="section-sub">Predict content from a title, then read and analyze a real store receipt.</p>
+
+    <img class="section-img"
+      src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=900&q=80"
+      alt="A customer at a checkout counter receiving a store receipt — retail shopping transaction">
+
+    <!-- PREDICTING FROM TITLES -->
+    <div style="background:rgba(124,61,142,.08);border-radius:var(--radius);padding:1.25rem;border:1px solid rgba(124,61,142,.2);margin-bottom:1.75rem">
+      <h4 style="font-size:.9rem;font-weight:700;color:var(--accent);margin-bottom:.5rem">📖 Reading Skill: Using the Title to Predict Contents</h4>
+      <p style="font-size:.88rem;color:var(--ink-light)">A title is often the first piece of information you get about a text. <strong>Good readers</strong> take time before reading to imagine what the text will say. This is called <em>predicting</em>. It helps you read faster and understand more.</p>
+    </div>
+
+    <div class="sec-continue-wrap" id="read-a-continue" style="border-top:none;margin-top:0;margin-bottom:1.25rem;justify-content:flex-start">
+      <button class="sec-continue-btn" onclick="document.getElementById('read-ex-a').style.display='block';this.closest('.sec-continue-wrap').style.display='none';document.getElementById('read-ex-a').scrollIntoView({behavior:'smooth'})">
+        📖 Continue to Exercise A →
+      </button>
+    </div>
+    <div id="read-ex-a" style="display:none">
+    <h3 style="font-size:1rem;font-weight:600;margin-bottom:1rem;color:var(--ink)">Exercise A — Predict the contents: circle information likely to be in the text</h3>
+    <div class="quiz-wrap">
+      <div class="quiz-item">
+        <div class="quiz-q">Title: "College: The Key to Your Future" — Which information might be in this text?</div>
+        <div class="quiz-options">
+          <button class="quiz-btn" onclick="checkQ(this,'wrong')">A) dining hall food</button>
+          <button class="quiz-btn" onclick="checkQ(this,'correct')">B) career fields and college courses</button>
+          <button class="quiz-btn" onclick="checkQ(this,'wrong')">C) classroom furniture</button>
+        </div>
+        <div class="quiz-feedback ok">✓ Correct! "Career fields" and "college courses" connect to the idea of college and the future. Food and furniture are unlikely to be the main focus.</div>
+        <div class="quiz-feedback no">✗ Think about the title: "College: The Key to Your Future." Career fields and college courses fit perfectly. Food and furniture don't.</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">Title: "Bicycle Racing" — Which questions might this text answer?</div>
+        <div class="quiz-options">
+          <button class="quiz-btn" onclick="checkQ(this,'wrong')">A) At what time does the bicycle shop open?</button>
+          <button class="quiz-btn" onclick="checkQ(this,'correct')">B) What kind of shoes do racers wear? Which bicycles are the lightest and fastest?</button>
+          <button class="quiz-btn" onclick="checkQ(this,'wrong')">C) Who made the first bicycle?</button>
+        </div>
+        <div class="quiz-feedback ok">✓ Correct! Questions about racing equipment and performance are likely. The history of the bicycle or shop hours are off-topic for a racing text.</div>
+        <div class="quiz-feedback no">✗ A text about "Bicycle Racing" would focus on the sport itself — gear, speed, performance — not history or shop hours.</div>
+      </div>
+    </div>
+
+    <div class="sec-continue-wrap">
+      <button class="sec-continue-btn" onclick="document.getElementById('read-ex-b').style.display='block';this.closest('.sec-continue-wrap').style.display='none';document.getElementById('read-ex-b').scrollIntoView({behavior:'smooth'})">
+        🧾 Continue to Receipt Exercise →
+      </button>
+      <button class="sec-back-btn" onclick="document.getElementById('read-ex-a').style.display='none';document.getElementById('read-a-continue').style.display='flex';document.getElementById('read-a-continue').scrollIntoView({behavior:'smooth'})">
+        ← Back to Reading Skill
+      </button>
+    </div>
+    </div>
+
+    <!-- RECEIPT READING -->
+    <div id="read-ex-b" style="display:none">
+    <div class="divider"></div>
+    <h3 style="font-size:1rem;font-weight:600;margin-bottom:1rem;color:var(--ink)">Exercise B — Read the store receipt and answer questions</h3>
+
+    <div class="receipt-card">
+      <div class="receipt-header">
+        CLYDE'S CLOTHES SHOP<br>
+        555 MAIN STREET · ANYTOWN, USA 99990<br>
+        <span style="font-size:.75rem;font-weight:normal">SHOP ONLINE: clydesclothes.buy</span><br>
+        <span style="font-size:.75rem;font-weight:normal">RECEIPT &nbsp;·&nbsp; 06/30/2005</span>
+      </div>
+      <div class="receipt-row"><span>COTTON T-SHIRT – SIZE SMALL</span><span>5 @ $6.00 = $30.00</span></div>
+      <div class="receipt-row"><span>WOOL SLACKS – SIZE 30–32</span><span>1 @ $24.00</span></div>
+      <div class="receipt-row discount"><span>&nbsp;&nbsp;SALE DISCOUNT @ 25%</span><span>– $6.00 = $18.00</span></div>
+      <div class="receipt-row"><span>SILK TIE</span><span>1 @ $100.00</span></div>
+      <div class="receipt-row discount"><span>&nbsp;&nbsp;SALE DISCOUNT @ 75%</span><span>– $75.00 = $25.00</span></div>
+      <div class="receipt-row discount" style="margin-top:.5rem"><span>TOTAL DISCOUNT</span><span>– $81.00</span></div>
+      <div class="receipt-row" style="margin-top:.25rem"><span>SUB-TOTAL</span><span>$73.00</span></div>
+      <div class="receipt-row"><span>TOTAL TAX @ 5%</span><span>$2.25</span></div>
+      <div class="receipt-row total"><span>TOTAL</span><span>$75.25</span></div>
+      <div class="receipt-footer">PLEASE KEEP YOUR RECEIPT FOR RETURNS AND EXCHANGES.</div>
+    </div>
+
+    <div class="quiz-wrap">
+      <div class="quiz-item">
+        <div class="quiz-q">1. What discount was given on the wool slacks?</div>
+        <div class="quiz-options">
+          <button class="quiz-btn" onclick="checkQ(this,'wrong')">A) 75%</button>
+          <button class="quiz-btn" onclick="checkQ(this,'correct')">B) 25%</button>
+          <button class="quiz-btn" onclick="checkQ(this,'wrong')">C) 50%</button>
+        </div>
+        <div class="quiz-feedback ok">✓ Correct! The slacks had a 25% discount — $24.00 with $6.00 off = $18.00.</div>
+        <div class="quiz-feedback no">✗ Look at the receipt: WOOL SLACKS → SALE DISCOUNT @ 25% → –$6.00.</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">2. How much did the customer pay for the silk tie after the discount?</div>
+        <div class="quiz-options">
+          <button class="quiz-btn" onclick="checkQ(this,'wrong')">A) $100.00</button>
+          <button class="quiz-btn" onclick="checkQ(this,'wrong')">B) $75.00</button>
+          <button class="quiz-btn" onclick="checkQ(this,'correct')">C) $25.00</button>
+        </div>
+        <div class="quiz-feedback ok">✓ Correct! The tie was $100 with a 75% discount ($75 off) = $25.00.</div>
+        <div class="quiz-feedback no">✗ Silk tie: $100.00 – 75% ($75.00) = $25.00 final price.</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">3. What is the sales tax percentage in Anytown, USA?</div>
+        <div class="quiz-options">
+          <button class="quiz-btn" onclick="checkQ(this,'wrong')">A) 6%</button>
+          <button class="quiz-btn" onclick="checkQ(this,'wrong')">B) 7.5%</button>
+          <button class="quiz-btn" onclick="checkQ(this,'correct')">C) 5%</button>
+        </div>
+        <div class="quiz-feedback ok">✓ Correct! The receipt shows "TOTAL TAX @ 5%" = $2.25.</div>
+        <div class="quiz-feedback no">✗ Check the receipt: "TOTAL TAX @ 5%." Anytown's sales tax is 5%.</div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">4. How much did the customer save in total?</div>
+        <div class="quiz-options">
+          <button class="quiz-btn" onclick="checkQ(this,'correct')">A) $81.00</button>
+          <button class="quiz-btn" onclick="checkQ(this,'wrong')">B) $75.25</button>
+          <button class="quiz-btn" onclick="checkQ(this,'wrong')">C) $73.00</button>
+        </div>
+        <div class="quiz-feedback ok">✓ Correct! The receipt shows "TOTAL DISCOUNT – $81.00."</div>
+        <div class="quiz-feedback no">✗ Look at "TOTAL DISCOUNT" on the receipt: –$81.00.</div>
+      </div>
+    </div>
+</div>
+</section>
+
+
+    <div class="sec-continue-wrap">
+      <button class="sec-back-btn" onclick="document.getElementById('read-ex-b').style.display='none';document.getElementById('read-ex-a').scrollIntoView({behavior:'smooth'})">
+        ← Back to Exercise A
+      </button>
+    </div>
+    </div>
+
+    <div class="panel-bottom-nav">
+      <button class="panel-nav-btn" onclick="openPanel('listen')">← Previous</button>
+      <button class="panel-nav-btn panel-home-btn" onclick="closePanel()">⊞ All Sections</button>
+      <button class="panel-nav-btn panel-nav-next" onclick="openPanel('speaking')">Next →</button>
+    </div>
+  </div>
+</div>
+
+<div class="section-panel" id="panel-speaking" role="dialog" aria-modal="true" aria-label="Speaking section">
+  <div class="panel-header">
+    <button class="panel-back-btn" onclick="closePanel()" aria-label="Go back to section list">
+      <span class="back-arrow">←</span> Back to Sections
+    </button>
+    <div class="panel-header-title">
+      <span class="panel-header-icon">🗣️</span>
+      <span>Speaking</span>
+    </div>
+    <button class="panel-close-x" onclick="closePanel()" aria-label="Close panel">✕</button>
+  </div>
+  <div class="panel-body" id="panel-body-speaking">
+
+<div class="ps-intro">
+  <div class="ps-objectives">
+    <div class="ps-intro-label">🎯 Objectives — Speaking</div>
+    <div class="ps-obj-grid">
+      <div class="ps-obj-card"><span class="ps-obj-icon">🛍️</span><span>Ask and respond to questions about <strong>buying and selling clothes</strong> as a customer and clerk</span></div>
+      <div class="ps-obj-card"><span class="ps-obj-icon">📐</span><span>Talk about <strong>sizes, measurements, and fit</strong>: <em>"I have a 27 waist," "Try on this coat"</em></span></div>
+      <div class="ps-obj-card"><span class="ps-obj-icon">💰</span><span>Discuss <strong>prices, discounts and bargains</strong>: <em>"That amounts to $265," "You drive a hard bargain!"</em></span></div>
+      <div class="ps-obj-card"><span class="ps-obj-icon">🎭</span><span>Complete a full <strong>clothing store role-play</strong> using natural expressions and phrasal verbs</span></div>
+    </div>
+  </div>
+  <div class="ps-warmup">
+    <div class="ps-intro-label">💬 Warm-Up</div>
+    <div class="ps-warmup-questions">
+      <div class="ps-wq"><span class="ps-wq-num">1</span><p>In English, how do you ask a store clerk for help? What are two different ways to start?</p></div>
+      <div class="ps-wq"><span class="ps-wq-num">2</span><p>A jacket costs $200. There is a 25% discount. What is the sale price? Practice saying it in English!</p></div>
+    </div>
+    <div class="ps-quick-think">⚡ <strong>Quick Think:</strong> A clerk says "May I help you?" — Say TWO different responses out loud before you open the dialogs.</div>
+  </div>
+</div>
+
+    <!-- ══════════════════════ SPEAKING ══ -->
+<section class="lesson-section" id="speaking-section">
+  <div class="container">
+    <div class="section-label">🗣️ Speaking</div>
+    <h2 class="section-title">Buying & Selling Clothes — Real Dialogs</h2>
+    <p class="section-sub">Practice these clothing store dialogs with a partner. Then attempt the role-play challenge.</p>
+
+    <img class="section-img"
+      src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=900&q=80"
+      alt="A friendly sales clerk helping a customer find clothing in a well-lit retail clothing store">
+
+    <!-- Continue to Dialogs -->
+    <div class="sec-continue-wrap" id="spk-dial-continue" style="border-top:none;margin-top:0;margin-bottom:1.25rem;justify-content:flex-start">
+      <button class="sec-continue-btn" onclick="
+        document.getElementById('spk-dialogs').style.display='block';
+        this.closest('.sec-continue-wrap').style.display='none';
+        document.getElementById('spk-dialogs').scrollIntoView({behavior:'smooth'})">
+        🗣️ Continue to Dialogs →
+      </button>
+    </div>
+
+    <!-- DIALOGS block (hidden initially) -->
+    <div id="spk-dialogs" style="display:none">
+    <div class="exchange-wrap">
+      <div class="exchange-card">
+        <div class="exchange-situation">Dialog 1 — Finding the right jeans size</div>
+        <div class="exchange-line"><span class="speaker-badge badge-b">Clerk</span><div class="exchange-text"><em>May I help you?</em></div></div>
+        <div class="exchange-line"><span class="speaker-badge badge-a">Customer</span><div class="exchange-text">Yes, thank you. <em>I'd like to buy a pair of jeans.</em></div></div>
+        <div class="exchange-line"><span class="speaker-badge badge-b">Clerk</span><div class="exchange-text"><em>What size do you need?</em></div></div>
+        <div class="exchange-line"><span class="speaker-badge badge-a">Customer</span><div class="exchange-text">I'm not sure. <em>I have a 27 waist, but I think I need a 33 length.</em></div></div>
+        <div class="exchange-line"><span class="speaker-badge badge-b">Clerk</span><div class="exchange-text">I'm sorry, sir. <em>We don't have that size. Would you like to try a 28–33?</em></div></div>
+      </div>
+      <div class="exchange-card">
+        <div class="exchange-situation">Dialog 2 — Using the dressing room</div>
+        <div class="exchange-line"><span class="speaker-badge badge-a">Customer</span><div class="exchange-text"><em>Could you help me, please?</em></div></div>
+        <div class="exchange-line"><span class="speaker-badge badge-b">Clerk</span><div class="exchange-text">Certainly. <em>What can I do for you?</em></div></div>
+        <div class="exchange-line"><span class="speaker-badge badge-a">Customer</span><div class="exchange-text"><em>I'd like to try on this pair of slacks.</em></div></div>
+        <div class="exchange-line"><span class="speaker-badge badge-b">Clerk</span><div class="exchange-text">Of course. Please follow me. <em>Our dressing room's over here.</em></div></div>
+      </div>
+      <div class="exchange-card">
+        <div class="exchange-situation">Dialog 3 — Asking the price and buying</div>
+        <div class="exchange-line"><span class="speaker-badge badge-a">Customer</span><div class="exchange-text">Excuse me. <em>How much do these wool slacks cost?</em></div></div>
+        <div class="exchange-line"><span class="speaker-badge badge-b">Clerk</span><div class="exchange-text"><em>They're on sale for $29.99.</em></div></div>
+        <div class="exchange-line"><span class="speaker-badge badge-a">Customer</span><div class="exchange-text">That's a bargain! <em>I'll take them.</em></div></div>
+      </div>
+      <div class="exchange-card">
+        <div class="exchange-situation">Dialog 4 — Buying a coat at a bargain (drives a hard bargain!)</div>
+        <div class="exchange-line"><span class="speaker-badge badge-a">Maria</span><div class="exchange-text">Excuse me. <em>Your sign says you have coats for sale. Is that right?</em></div></div>
+        <div class="exchange-line"><span class="speaker-badge badge-b">Clerk</span><div class="exchange-text">Yes, ma'am. But <em>all our coats are irregular. They're 75% off the regular store price.</em></div></div>
+        <div class="exchange-line"><span class="speaker-badge badge-a">Maria</span><div class="exchange-text">I see. <em>I can offer to pay $40.</em></div></div>
+        <div class="exchange-line"><span class="speaker-badge badge-b">Clerk</span><div class="exchange-text">Ma'am, that's 90% less than the department store price! <em>I'll take your offer of $40.</em></div></div>
+        <div class="exchange-line"><span class="speaker-badge badge-a">Maria</span><div class="exchange-text">With 6% sales tax, <em>that amounts to $42.40. Here's my check.</em></div></div>
+        <div class="exchange-line"><span class="speaker-badge badge-b">Clerk</span><div class="exchange-text">Ma'am, <em>you drive a hard bargain.</em> But we certainly appreciate your business!</div></div>
+      </div>
+    </div>
+
+    </div><!-- close exchange-wrap -->
+    <div class="sec-continue-wrap">
+      <button class="sec-continue-btn" onclick="
+        document.getElementById('spk-tips').style.display='block';
+        document.getElementById('spk-dialogs').style.display='none';
+        document.getElementById('spk-tips').scrollIntoView({behavior:'smooth'})">
+        💡 Continue to Fluency Tips &amp; Challenge →
+      </button>
+      <button class="sec-back-btn" onclick="
+        document.getElementById('spk-dialogs').style.display='none';
+        document.getElementById('spk-dial-continue').style.display='flex';
+        document.getElementById('spk-dial-continue').scrollIntoView({behavior:'smooth'})">
+        ← Back to Introduction
+      </button>
+    </div>
+    </div><!-- close spk-dialogs -->
+
+    <!-- TIPS + CHALLENGE block (hidden initially) -->
+    <div id="spk-tips" style="display:none">
+    <div class="fluency-tips">
+      <h3 style="margin-bottom:.5rem">5 Fluency Tips for This Lesson</h3>
+      <div class="tip-list">
+        <div class="tip-item"><div class="tip-num">1</div><div class="tip-text">In a store, always say your size as a number or S/M/L: <em>"I wear a medium."</em> or <em>"I need a 32–34."</em> (waist–inseam for pants). Knowing your sizes in English saves time.</div></div>
+        <div class="tip-item"><div class="tip-num">2</div><div class="tip-text">When reporting speech, always check: did the modal change? <em>"I can go"</em> becomes <em>"he said he could go."</em> Don't forget to change the pronoun too: "I" → "he/she."</div></div>
+        <div class="tip-item"><div class="tip-num">3</div><div class="tip-text">For separable phrasal verbs: when you're not sure where to put the pronoun, say it <strong>before</strong> the particle. It's ALWAYS correct there with a pronoun: "turn it on" ✓, not "turn on it" ✗.</div></div>
+        <div class="tip-item"><div class="tip-num">4</div><div class="tip-text">In US stores, clerks typically say <em>"May I help you?"</em> when you walk in. Respond with <em>"Yes, I'm looking for…"</em> or <em>"No, thank you, I'm just browsing."</em></div></div>
+        <div class="tip-item"><div class="tip-num">5</div><div class="tip-text">To say a discount calculation naturally: <em>"It was $200, now it's 30% off, so you save $60 and pay $140."</em> Practice simple % math in English — it's used constantly in shopping contexts.</div></div>
+      </div>
+    </div>
+
+    <!-- ROLE-PLAY CHALLENGE -->
+    <div class="challenge-card">
+      <h3 style="font-size:1.2rem;margin-bottom:.4rem">🎤 Role-Play Challenge</h3>
+      <p style="font-size:.88rem;color:rgba(255,255,255,.65);margin-bottom:1.25rem">You are a customer at a clothing store. You want to buy a wool jacket, but you don't know your size. Use at least 3 shopping expressions, ask about a discount, and use one separable phrasal verb (e.g. "try on").</p>
+      <div class="challenge-hints">
+        <span class="hint-chip">💡 "May I help you?" / "I'd like to…"</span>
+        <span class="hint-chip">💡 "What size do you wear?"</span>
+        <span class="hint-chip">💡 "I'd like to try it on."</span>
+        <span class="hint-chip">💡 "How much is it with the discount?"</span>
+        <span class="hint-chip">💡 "That amounts to…"</span>
+      </div>
+      <div class="recorder-ui">
+        <button class="rec-btn" id="recBtn" onclick="toggleRecorder()"><span class="rec-dot"></span> Start Recording</button>
+        <span class="rec-status" id="recStatus">Press to record your role-play</span>
+        <span class="rec-timer" id="recTimer"></span>
+      </div>
+    </div>
+</div>
+</section>
+
+
+    <div class="sec-continue-wrap">
+      <button class="sec-back-btn" onclick="
+        document.getElementById('spk-tips').style.display='none';
+        document.getElementById('spk-dialogs').style.display='block';
+        document.getElementById('spk-dialogs').scrollIntoView({behavior:'smooth'})">
+        ← Back to Dialogs
+      </button>
+    </div>
+    </div><!-- close spk-tips -->
+
+    <div class="panel-bottom-nav">
+      <button class="panel-nav-btn" onclick="openPanel('reading')">← Previous</button>
+      <button class="panel-nav-btn panel-home-btn" onclick="closePanel()">⊞ All Sections</button>
+      <button class="panel-nav-btn panel-nav-next" onclick="openPanel('writing')">Next →</button>
+    </div>
+  </div>
+</div>
+
+<div class="section-panel" id="panel-writing" role="dialog" aria-modal="true" aria-label="Writing section">
+  <div class="panel-header">
+    <button class="panel-back-btn" onclick="closePanel()" aria-label="Go back to section list">
+      <span class="back-arrow">←</span> Back to Sections
+    </button>
+    <div class="panel-header-title">
+      <span class="panel-header-icon">✍️</span>
+      <span>Writing</span>
+    </div>
+    <button class="panel-close-x" onclick="closePanel()" aria-label="Close panel">✕</button>
+  </div>
+  <div class="panel-body" id="panel-body-writing">
+
+<div class="ps-intro">
+  <div class="ps-objectives">
+    <div class="ps-intro-label">🎯 Objectives — Writing</div>
+    <div class="ps-obj-grid">
+      <div class="ps-obj-card"><span class="ps-obj-icon">📄</span><span>Write a <strong>summary paragraph</strong> (40–70 words) in your own words — no copying from the original text</span></div>
+      <div class="ps-obj-card"><span class="ps-obj-icon">🔤</span><span>Use correct <strong>grammar, spelling, and punctuation</strong> at B1 level</span></div>
+      <div class="ps-obj-card"><span class="ps-obj-icon">🤖</span><span>Use the <strong>AI writing checker</strong> to get feedback on spelling, grammar, and structure</span></div>
+      <div class="ps-obj-card"><span class="ps-obj-icon">💡</span><span>Read the AI's <strong>corrected version and model example</strong> to improve your summary</span></div>
+    </div>
+  </div>
+  <div class="ps-warmup">
+    <div class="ps-intro-label">💬 Warm-Up</div>
+    <div class="ps-warmup-questions">
+      <div class="ps-wq"><span class="ps-wq-num">1</span><p>What is the difference between a summary and a copy? Can you write a summary without looking at the original?</p></div>
+      <div class="ps-wq"><span class="ps-wq-num">2</span><p>Read this sentence: "Uniforms don't always fit exactly right." Rewrite it in your own words before you start the task.</p></div>
+    </div>
+    <div class="ps-quick-think">⚡ <strong>Quick Think:</strong> A good summary is much shorter than the original and uses YOUR words. Ready? Read the paragraph — then close it and write!</div>
+  </div>
+</div>
+
+    <!-- ══════════════════════ WRITING ══ -->
+<section class="lesson-section" id="writing-section">
+  <div class="container">
+    <div class="section-label">✍️ Writing</div>
+    <h2 class="section-title">Write a Summary + Reported Speech Practice</h2>
+    <p class="section-sub">Read the paragraph about uniforms, then write a short summary (40–70 words). Use the model, useful phrases, and the summary checklist below.</p>
+
+    <img class="section-img"
+      src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=900&q=80"
+      alt="A person writing carefully in a notebook at a wooden desk — adult English writing practice">
+
+    <!-- PARAGRAPH TO SUMMARIZE -->
+    <div class="reading-text" style="border-left-color:var(--teal)">
+      <p><strong>Paragraph — Military Uniforms and Alterations</strong></p>
+      <p>When new recruits join the military, the first thing they get is a uniform. The uniform must fit well because a person in the military must always look professional. To select a new recruit's uniform, the military carefully measures each person to find his or her correct size.</p>
+      <p>Uniforms don't always fit exactly right. Pants are often too long or too short. A tailor can change or alter them. A tailor is a person who can sew an item of clothing to make it shorter or longer, looser or tighter. Alterations for the first uniform are free — that is, there is no charge. For other uniforms, the recruit will have to pay both uniform and alteration costs.</p>
+    </div>
+
+    <div class="writing-model">
+      <div class="model-label">📌 What a Good Summary Looks Like</div>
+      <div class="model-text">
+        <p><strong>✔ Gives the main idea and most important information</strong><br>
+        <strong>✔ Does NOT show your personal opinion</strong><br>
+        <strong>✔ Is very short — much shorter than the original</strong><br>
+        <strong>✔ Uses your own words</strong></p>
+        <p style="border-top:1px solid var(--parchment);margin-top:.75rem;padding-top:.75rem"><em>Example summary:</em><br>
+        New military recruits receive uniforms that must fit well. Because uniforms sometimes need changes, a tailor alters them — making them longer or shorter. The first set of alterations is free.</p>
+      </div>
+    </div>
+
+    <h4 style="font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--slate);margin-bottom:.75rem">Useful Phrases for Writing</h4>
+    <div class="phrases-grid">
+      <span class="phrase-tag">The text is about…</span>
+      <span class="phrase-tag">According to the text…</span>
+      <span class="phrase-tag">The main idea is…</span>
+      <span class="phrase-tag">… must fit well because…</span>
+      <span class="phrase-tag">A tailor is a person who…</span>
+      <span class="phrase-tag">Alterations are free of charge.</span>
+      <span class="phrase-tag">He/She said that…</span>
+      <span class="phrase-tag">He/She told me that…</span>
+    </div>
+
+    <!-- Continue to Writing Task -->
+    <div class="sec-continue-wrap" id="wrt-task-continue" style="border-top:none;margin-top:.5rem;margin-bottom:1.25rem;justify-content:flex-start">
+      <button class="sec-continue-btn" onclick="
+        document.getElementById('wrt-task').style.display='block';
+        this.closest('.sec-continue-wrap').style.display='none';
+        document.getElementById('wrt-task').scrollIntoView({behavior:'smooth'})">
+        ✍️ Continue to Writing Task →
+      </button>
+    </div>
+
+    <!-- WRITING TASK block (hidden initially) -->
+    <div id="wrt-task" style="display:none">
+    <textarea class="writing-area" id="writingArea" placeholder="Write your summary here (40–70 words). Use your own words — do not copy the paragraph." oninput="countWords()"></textarea>
+    <div class="word-count" id="wordCount">0 words</div>
+
+    <div style="display:flex;justify-content:flex-end;margin-top:1rem;gap:.75rem;flex-wrap:wrap;align-items:center">
+      <span style="font-size:.78rem;color:var(--mist)" id="writingSaveStatus"></span>
+      <button class="save-changes-btn" style="background:var(--teal);color:#fff" onclick="saveWritingChanges()">💾 Save Writing</button>
+    </div>
+
+    <!-- ── AI WRITING CHECKER ── -->
+    <div class="ai-checker">
+      <div class="ai-checker-header">
+        <div class="ai-checker-icon">🤖</div>
+        <div>
+          <div class="ai-checker-title">AI Writing Assistant</div>
+          <div class="ai-checker-sub">Powered by Claude · Corrects spelling &amp; grammar, explains mistakes, rewrites your summary with corrections, and gives you a model example to compare.</div>
+        </div>
+      </div>
+
+      <button class="ai-check-btn" id="aiCheckBtn" onclick="checkWritingWithAI()">
+        <span class="btn-icon">✨</span> Check My Writing
+      </button>
+
+      <!-- Loading state -->
+      <div class="ai-loading" id="aiLoading">
+        <div class="ai-spinner"></div>
+        <span class="ai-loading-text" id="aiLoadingText">Claude is reading your summary…</span>
+      </div>
+
+      <!-- Error state -->
+      <div class="ai-error" id="aiError">
+        <p id="aiErrorMsg">Something went wrong. Please try again.</p>
+        <button class="try-again-btn" onclick="resetAiChecker()">Try Again</button>
+      </div>
+
+      <!-- Result -->
+      <div class="ai-result" id="aiResult">
+
+        <!-- HEADER: score -->
+        <div class="ai-result-header">
+          <span class="ai-result-title">📝 Feedback from Claude</span>
+          <span class="ai-score-badge" id="aiScoreBadge">—</span>
+        </div>
+
+        <div class="ai-result-body">
+
+          <!-- SECTION 1: Criteria -->
+          <div class="ai-section-label">📋 Evaluation</div>
+          <div class="ai-criteria" id="aiCriteria"></div>
+
+          <!-- SECTION 2: Spelling errors -->
+          <div id="aiSpellingBlock" style="display:none">
+            <div class="ai-section-label" style="margin-top:1rem">🔤 Spelling Corrections</div>
+            <div class="ai-block-content" id="aiSpellingList"></div>
+          </div>
+
+          <!-- SECTION 3: Grammar / redaction errors -->
+          <div id="aiGrammarBlock" style="display:none">
+            <div class="ai-section-label" style="margin-top:1rem">✏️ Grammar &amp; Writing Corrections</div>
+            <div class="ai-block-content" id="aiGrammarList"></div>
+          </div>
+
+          <!-- SECTION 4: Corrected version -->
+          <div id="aiCorrectedBlock" style="display:none">
+            <div class="ai-section-label" style="margin-top:1rem">✅ Your Corrected Summary</div>
+            <div class="ai-corrected-box" id="aiCorrectedText"></div>
+          </div>
+
+          <!-- SECTION 5: Model example -->
+          <div id="aiExampleBlock" style="display:none">
+            <div class="ai-section-label" style="margin-top:1rem">💡 Model Example</div>
+            <div class="ai-example-box" id="aiExampleText"></div>
+            <p class="ai-example-note" id="aiExampleNote"></p>
+          </div>
+
+          <!-- SECTION 6: Overall comment -->
+          <p id="aiOverallComment" style="margin-top:.9rem;padding-top:.9rem;border-top:1px solid rgba(255,255,255,.1);font-size:.88rem;color:rgba(255,255,255,.82);line-height:1.7"></p>
+
+          <div class="ai-warning">⚠️ AI feedback is a learning aid — always also check with your teacher for a full assessment.</div>
+          <button class="try-again-btn" onclick="resetAiChecker()">↺ Check Again</button>
+        </div>
+      </div>
+    </div>
+</div>
+</section>
+
+
+    <div class="sec-continue-wrap">
+      <button class="sec-back-btn" onclick="
+        document.getElementById('wrt-task').style.display='none';
+        document.getElementById('wrt-task-continue').style.display='flex';
+        document.getElementById('wrt-task-continue').scrollIntoView({behavior:'smooth'})">
+        ← Back to Explanation &amp; Model
+      </button>
+    </div>
+    </div><!-- close wrt-task -->
+
+    <div class="panel-bottom-nav">
+      <button class="panel-nav-btn" onclick="openPanel('speaking')">← Previous</button>
+      <button class="panel-nav-btn panel-home-btn" onclick="closePanel()">⊞ All Sections</button>
+      <span></span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ PANEL BACKDROP ══════ -->
+<div class="panel-backdrop" id="panelBackdrop" onclick="closePanel()"></div>
+<script>
+
+// ══ SECTION PANEL SYSTEM ════════════════════════════════════════
+
+const PANEL_IDS = ['vocab','grammar','listen','reading','speaking','writing'];
+let currentPanel = null;
+let savedScrollY = 0;
+
+function openPanel(id) {
+  // Close any open panel first
+  if (currentPanel && currentPanel !== id) {
+    _closeImmediate();
+  }
+
+  const panel = document.getElementById('panel-' + id);
+  if (!panel) return;
+
+  savedScrollY = window.scrollY;
+
+  // Show backdrop
+  document.getElementById('panelBackdrop').style.display = 'block';
+
+  // Open panel
+  panel.classList.add('open');
+  panel.scrollTop = 0;
+  currentPanel = id;
+
+  // Lock body scroll
+  document.body.style.overflow = 'hidden';
+
+  // Update nav link active state
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active-nav'));
+  const link = document.querySelector(`.nav-links a[onclick*="'${id}'"]`);
+  if (link) link.classList.add('active-nav');
+
+  // Focus management for accessibility
+  panel.focus();
+
+  // Update URL hash without scroll
+  history.replaceState(null, '', '#' + id);
+}
+
+function closePanel() {
+  if (!currentPanel) return;
+  _closeImmediate();
+  window.scrollTo({ top: savedScrollY, behavior: 'instant' });
+  history.replaceState(null, '', window.location.pathname);
+}
+
+function _closeImmediate() {
+  if (!currentPanel) return;
+  const panel = document.getElementById('panel-' + currentPanel);
+  if (panel) panel.classList.remove('open');
+  document.getElementById('panelBackdrop').style.display = 'none';
+  document.body.style.overflow = '';
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active-nav'));
+  currentPanel = null;
+}
+
+// Keyboard: Escape closes panel
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && currentPanel) closePanel();
+});
+
+// Override scrollToSec — if a panel button uses it, open the right panel
+function scrollToSec(id) {
+  const map = {
+    'vocab-section': 'vocab',
+    'grammar-section': 'grammar',
+    'listening-section': 'listen',
+    'reading-section': 'reading',
+    'speaking-section': 'speaking',
+    'writing-section': 'writing',
+    'assessment-section': null,
+  };
+  const panelId = map[id];
+  if (panelId) {
+    openPanel(panelId);
+  } else {
+    // For assessment, close panel and scroll
+    closePanel();
+    setTimeout(() => {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 100);
+  }
+}
+
+// Handle direct URL hash on page load
+window.addEventListener('DOMContentLoaded', () => {
+  const hash = window.location.hash.replace('#', '');
+  if (PANEL_IDS.includes(hash)) {
+    openPanel(hash);
+  }
+});
+// ══ END PANEL SYSTEM ════════════════════════════════════════════
+
+// ─── SCROLL ────────────────────────────────────────────────
+function scrollToSec(id){
+  const el=document.getElementById(id);
+  if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// ─── TOAST ─────────────────────────────────────────────────
+function showToast(msg,icon='✅'){
+  const t=document.getElementById('toast');
+  document.getElementById('toastMsg').textContent=msg;
+  t.querySelector('.toast-icon').textContent=icon;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// ─── VOCAB TABS ────────────────────────────────────────────
+const TAB_IDS=['tv1','tv2','tv3','tv4','tv5','tv6'];
+function showTab(id){
+  TAB_IDS.forEach(t=>{const p=document.getElementById(t);if(p)p.style.display='none';});
+  document.querySelectorAll('.vtab').forEach(b=>b.classList.remove('active'));
+  const panel=document.getElementById(id);if(panel)panel.style.display='block';
+  const idx=TAB_IDS.indexOf(id);
+  const tabs=document.querySelectorAll('.vtab');if(tabs[idx])tabs[idx].classList.add('active');
+}
+
+// ─── QUIZ ──────────────────────────────────────────────────
+function checkQ(btn,result){
+  const p=btn.closest('.quiz-item');
+  const btns=p.querySelectorAll('.quiz-btn');
+  if(btns[0].disabled)return;
+  btns.forEach(b=>b.disabled=true);
+  const fbs=p.querySelectorAll('.quiz-feedback');
+  if(result==='correct'){btn.classList.add('correct');fbs[0].classList.add('show','ok');}
+  else{btn.classList.add('wrong');fbs[1].classList.add('show','no');}
+}
+
+// ─── GRAMMAR FILL-IN (er/or) ───────────────────────────────
+const erAns={er1:'driver',er2:'dishwasher',er3:'instructor',er4:'sharpener',er5:'builder'};
+function checkEr(){
+  Object.keys(erAns).forEach(id=>{
+    const el=document.getElementById(id);if(!el)return;
+    const v=el.value.trim().toLowerCase(),c=erAns[id];
+    el.classList.remove('correct-ans','wrong-ans');
+    if(v===c){el.classList.add('correct-ans');}
+    else{el.classList.add('wrong-ans');el.placeholder=erAns[id];el.value='';}
+  });
+}
+
+// ─── SCRIPT TOGGLE ─────────────────────────────────────────
+function toggleScript(){document.getElementById('scriptBox').classList.toggle('open');}
+
+// ─── ANSWER KEY ────────────────────────────────────────────
+function toggleAnswerKey(){
+  document.getElementById('akBody').classList.toggle('open');
+  document.getElementById('akToggle').classList.toggle('open');
+}
+
+// ─── AUDIO UPLOAD ──────────────────────────────────────────
+let audioLoaded=false;
+function handleAudioUpload(input){
+  if(!input.files||!input.files[0])return;
+  const file=input.files[0];
+  const url=URL.createObjectURL(file);
+  const audio=document.getElementById('realAudio');
+  audio.src=url;audio.load();
+  document.getElementById('trackName').textContent=file.name;
+  document.getElementById('trackNote').textContent='Loading… · '+formatBytes(file.size);
+  document.getElementById('uploadName').textContent='✓ Loaded: '+file.name;
+  audioLoaded=true;
+  audio.addEventListener('loadedmetadata',()=>{document.getElementById('timeDisplay').textContent='0:00 / '+fmtTime(audio.duration);});
+  audio.addEventListener('timeupdate',updateProgress);
+  audio.addEventListener('ended',()=>{document.getElementById('playBtn').textContent='▶';});
+  localStorage.setItem('ep_b13l3_audio',file.name);markUnsaved();
+}
+function formatBytes(b){return b>1048576?(b/1048576).toFixed(1)+' MB':(b/1024).toFixed(0)+' KB';}
+function fmtTime(s){if(isNaN(s))return'0:00';const m=Math.floor(s/60),sec=Math.floor(s%60);return m+':'+(sec<10?'0':'')+sec;}
+function updateProgress(){
+  const a=document.getElementById('realAudio');if(!a.duration)return;
+  const pct=(a.currentTime/a.duration)*100;
+  document.getElementById('progressFill').style.width=pct+'%';
+  document.getElementById('timeDisplay').textContent=fmtTime(a.currentTime)+' / '+fmtTime(a.duration);
+}
+function seekAudio(e){
+  const a=document.getElementById('realAudio');if(!audioLoaded||!a.duration)return;
+  const bar=document.getElementById('progressBar');
+  const rect=bar.getBoundingClientRect();
+  a.currentTime=((e.clientX-rect.left)/rect.width)*a.duration;
+}
+function togglePlay(){
+  const a=document.getElementById('realAudio');
+  const btn=document.getElementById('playBtn');
+  if(!audioLoaded){showToast('Upload an audio file first 👆','📂');return;}
+  if(a.paused){a.play();btn.textContent='⏸';}else{a.pause();btn.textContent='▶';}
+}
+(function(){
+  const zone=document.getElementById('uploadZone');
+  zone.addEventListener('dragover',e=>{e.preventDefault();zone.classList.add('drag');});
+  zone.addEventListener('dragleave',()=>zone.classList.remove('drag'));
+  zone.addEventListener('drop',e=>{
+    e.preventDefault();zone.classList.remove('drag');
+    const file=e.dataTransfer.files[0];
+    if(file&&file.type.startsWith('audio/')){
+      const input=document.getElementById('audioFileInput');
+      const dt=new DataTransfer();dt.items.add(file);input.files=dt.files;handleAudioUpload(input);
+    }
+  });
+})();
+
+// ─── SAVE ──────────────────────────────────────────────────
+let unsaved=false;
+function markUnsaved(){unsaved=true;}
+function saveListeningChanges(){
+  const notes=document.getElementById('listeningNotes').value;
+  localStorage.setItem('ep_b13l3_listen_notes',notes);
+  const ts=new Date().toLocaleTimeString();
+  localStorage.setItem('ep_b13l3_saved_at',new Date().toLocaleString());
+  document.getElementById('audioSaveStatus').textContent='✓ Saved at '+ts;
+  unsaved=false;showToast('Listening notes saved!');
+}
+function saveWritingChanges(){
+  const text=document.getElementById('writingArea').value;
+  localStorage.setItem('ep_b13l3_writing',text);
+  const ts=new Date().toLocaleTimeString();
+  localStorage.setItem('ep_b13l3_saved_at',new Date().toLocaleString());
+  document.getElementById('writingSaveStatus').textContent='✓ Saved at '+ts;
+  unsaved=false;showToast('Writing saved!');
+}
+function saveAllChanges(){
+  saveListeningChanges();saveWritingChanges();
+  const items=document.querySelectorAll('.check-item');
+  const checks=[];items.forEach(it=>checks.push(it.classList.contains('checked')));
+  localStorage.setItem('ep_b13l3_checklist',JSON.stringify(checks));
+  showToast('All progress saved! 🎉');
+}
+window.addEventListener('DOMContentLoaded',()=>{
+  const notes=localStorage.getItem('ep_b13l3_listen_notes');if(notes)document.getElementById('listeningNotes').value=notes;
+  const writing=localStorage.getItem('ep_b13l3_writing');if(writing){document.getElementById('writingArea').value=writing;countWords();}
+  const checks=localStorage.getItem('ep_b13l3_checklist');
+  if(checks){
+    const arr=JSON.parse(checks);
+    const items=document.querySelectorAll('.check-item');
+    arr.forEach((v,i)=>{if(v&&items[i]){items[i].classList.add('checked');items[i].querySelector('.check-box').textContent='✓';}});
+    updateStars();
+  }
+  const savedAt=localStorage.getItem('ep_b13l3_saved_at');
+  if(savedAt){document.getElementById('audioSaveStatus').textContent='Last saved: '+savedAt;document.getElementById('writingSaveStatus').textContent='Last saved: '+savedAt;}
+});
+
+// ─── RECORDER ──────────────────────────────────────────────
+let recording=false,recInterval,recSecs=0;
+function toggleRecorder(){
+  recording=!recording;
+  const btn=document.getElementById('recBtn');
+  const status=document.getElementById('recStatus');
+  const timer=document.getElementById('recTimer');
+  if(recording){
+    btn.classList.add('recording');btn.innerHTML='<span class="rec-dot"></span> Stop Recording';
+    status.textContent='Recording…';recSecs=0;
+    recInterval=setInterval(()=>{
+      recSecs++;
+      const m=Math.floor(recSecs/60).toString().padStart(2,'0');
+      const s=(recSecs%60).toString().padStart(2,'0');
+      timer.textContent=m+':'+s;
+      if(recSecs>=90){clearInterval(recInterval);stopRecorder();}
+    },1000);
+  }else{stopRecorder();}
+}
+function stopRecorder(){
+  recording=false;clearInterval(recInterval);
+  const btn=document.getElementById('recBtn');
+  btn.classList.remove('recording');btn.innerHTML='<span class="rec-dot"></span> Record Again';
+  document.getElementById('recStatus').textContent='✓ Done. Listen back and try again if needed.';
+}
+
+// ─── WORD COUNT ────────────────────────────────────────────
+function countWords(){
+  const text=document.getElementById('writingArea').value.trim();
+  const w=text===''?0:text.split(/\s+/).length;
+  const el=document.getElementById('wordCount');
+  el.textContent=w+' word'+(w!==1?'s':'');
+  el.style.color=w>=40&&w<=70?'var(--correct)':w>70?'var(--wrong)':w>0?'var(--gold)':'var(--mist)';
+  markUnsaved();
+}
+
+// ─── SELF-ASSESSMENT ───────────────────────────────────────
+function toggleCheck(item){
+  item.classList.toggle('checked');
+  item.querySelector('.check-box').textContent=item.classList.contains('checked')?'✓':'';
+  updateStars();markUnsaved();
+}
+const starFills=['☆☆☆☆☆','★☆☆☆☆','★★☆☆☆','★★★☆☆','★★★★☆','★★★★★','★★★★★'];
+const msgs=['Complete the checklist above to see your score.','Good start! Keep going.','Making progress — review the tricky parts.','Solid work! A few objectives left.','Almost there — great effort!','Excellent! You have mastered Lesson 3.','Outstanding! Every objective complete.'];
+function updateStars(){
+  const items=document.querySelectorAll('.check-item');
+  let c=0;items.forEach(i=>{if(i.classList.contains('checked'))c++;});
+  document.getElementById('starsDisplay').textContent=starFills[c]||'★★★★★';
+  document.getElementById('starsMsg').textContent=msgs[c];
+  document.getElementById('progressLabel').textContent=c+' / 6 objectives completed';
+  document.getElementById('progressBarInner').style.width=(c/6*100)+'%';
+  const cm=document.getElementById('completionMsg');
+  if(c===6)cm.classList.add('show');else cm.classList.remove('show');
+}
+// ─── AI WRITING CHECKER ────────────────────────────────────
+const ORIGINAL_PARAGRAPH = `When new recruits join the military, the first thing they get is a uniform. The uniform must fit well because a person in the military must always look professional. To select a new recruit's uniform, the military carefully measures each person to find his or her correct size. Uniforms don't always fit exactly right. Pants are often too long or too short. A tailor can change or alter them. A tailor is a person who can sew an item of clothing to make it shorter or longer, looser or tighter. Alterations for the first uniform are free — that is, there is no charge. For other uniforms, the recruit will have to pay both uniform and alteration costs.`;
+
+const loadingMessages = [
+  'Reading your summary carefully…',
+  'Checking spelling and grammar…',
+  'Preparing your corrections and example…',
+];
+
+async function checkWritingWithAI() {
+  const writing = document.getElementById('writingArea').value.trim();
+
+  if (!writing || writing.length < 20) {
+    showAiError('Please write your summary first — at least 25 words — before checking.');
+    return;
+  }
+  const wordCount = writing.split(/\s+/).filter(Boolean).length;
+  if (wordCount < 15) {
+    showAiError('Your summary is too short. Write at least 30–40 words and try again.');
+    return;
+  }
+
+  // UI — show loading with rotating messages
+  document.getElementById('aiCheckBtn').disabled = true;
+  document.getElementById('aiLoading').classList.add('show');
+  document.getElementById('aiResult').classList.remove('show');
+  document.getElementById('aiError').classList.remove('show');
+
+  let msgIdx = 0;
+  const msgEl = document.getElementById('aiLoadingText');
+  msgEl.textContent = loadingMessages[0];
+  const msgTimer = setInterval(() => {
+    msgIdx = (msgIdx + 1) % loadingMessages.length;
+    msgEl.textContent = loadingMessages[msgIdx];
+  }, 2200);
+
+  const prompt = `You are an expert ESL teacher giving detailed, encouraging feedback to a B1-level adult learner. The student wrote a summary paragraph in English.
+
+ORIGINAL TEXT (what the student read):
+"""
+${ORIGINAL_PARAGRAPH}
+"""
+
+STUDENT'S WRITING (${wordCount} words):
+"""
+${writing}
+"""
+
+Your job is to:
+1. Evaluate the writing against 5 criteria
+2. Find ALL spelling mistakes and explain each one
+3. Find ALL grammar and writing/redaction mistakes and explain each one clearly
+4. Write a fully corrected version of the student's text
+5. Write a short model example paragraph (40–60 words) that the student can study
+
+IMPORTANT RULES:
+- Be warm, encouraging and specific. Never be harsh.
+- For spelling errors: show the wrong word → the correct word → explain WHY.
+- For grammar/redaction: show the wrong sentence/phrase → the corrected version → explain the grammar rule clearly in simple English.
+- The corrected version must fix ALL errors but keep the student's own ideas and structure.
+- The model example must be original (not copied from the original text or from the corrected version).
+
+Respond ONLY with a valid JSON object — no markdown fences, no extra text before or after:
+{
+  "overallScore": "Excellent" | "Good" | "Needs Work" | "Incomplete",
+  "criteria": [
+    {"id": "mainIdea", "label": "Main Idea Coverage", "status": "pass" | "partial" | "fail", "comment": "one sentence"},
+    {"id": "length", "label": "Appropriate Length (40–70 words)", "status": "pass" | "partial" | "fail", "comment": "one sentence"},
+    {"id": "ownWords", "label": "Uses Own Words", "status": "pass" | "partial" | "fail", "comment": "one sentence"},
+    {"id": "noOpinion", "label": "Objective — No Personal Opinion", "status": "pass" | "partial" | "fail", "comment": "one sentence"},
+    {"id": "grammar", "label": "Grammar & Vocabulary", "status": "pass" | "partial" | "fail", "comment": "one sentence"}
+  ],
+  "spellingErrors": [
+    {
+      "wrongWord": "the misspelled word as written",
+      "correctWord": "the correct spelling",
+      "context": "...short phrase showing the word in context...",
+      "explanation": "Clear explanation of why this is wrong and the correct spelling rule."
+    }
+  ],
+  "grammarErrors": [
+    {
+      "wrongPhrase": "the incorrect phrase or sentence",
+      "correctedPhrase": "the corrected version",
+      "errorType": "e.g. Subject-verb agreement / Missing article / Wrong tense / Word order / Punctuation / Word choice / Sentence structure",
+      "explanation": "Simple, clear explanation of the grammar rule. Give a second example to reinforce it."
+    }
+  ],
+  "correctedVersion": "The student's complete text rewritten with ALL spelling and grammar mistakes fixed. Keep the student's ideas and structure. Write it as a single flowing paragraph.",
+  "modelExample": "An original 40–60 word model summary of the same text. Use different sentences and vocabulary from both the corrected version and the original. Make it clear and natural.",
+  "modelExampleNote": "One sentence explaining what makes this model example effective and what the student can learn from it.",
+  "overallComment": "Two warm, specific sentences: first praise what the student did well, then summarize the main area to focus on for improvement."
+}`;
+
+  try {
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 2000,
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+
+    clearInterval(msgTimer);
+
+    if (!response.ok) {
+      const errData = await response.json().catch(() => ({}));
+      throw new Error(errData?.error?.message || `API error ${response.status}`);
+    }
+
+    const data = await response.json();
+    const rawText = data.content?.find(b => b.type === 'text')?.text || '';
+    const clean = rawText.replace(/```json|```/g, '').trim();
+
+    let result;
+    try {
+      result = JSON.parse(clean);
+    } catch {
+      throw new Error('Could not parse the feedback. Please try again.');
+    }
+
+    renderAiResult(result);
+
+  } catch (err) {
+    clearInterval(msgTimer);
+    showAiError(err.message || 'An error occurred. Please check your connection and try again.');
+  } finally {
+    document.getElementById('aiCheckBtn').disabled = false;
+    document.getElementById('aiLoading').classList.remove('show');
+  }
+}
+
+function renderAiResult(result) {
+  // ── Score badge ──
+  const badge = document.getElementById('aiScoreBadge');
+  const scoreMap = {
+    'Excellent':  { cls: 'score-excellent', label: '🌟 Excellent' },
+    'Good':       { cls: 'score-good',      label: '✅ Good' },
+    'Needs Work': { cls: 'score-fair',      label: '💪 Needs Work' },
+    'Incomplete': { cls: 'score-needs-work',label: '✏️ Incomplete' }
+  };
+  const s = scoreMap[result.overallScore] || scoreMap['Needs Work'];
+  badge.textContent = s.label;
+  badge.className = 'ai-score-badge ' + s.cls;
+
+  // ── Criteria ──
+  const statusIcon = { pass: '✅', partial: '⚠️', fail: '❌' };
+  document.getElementById('aiCriteria').innerHTML = (result.criteria || []).map(c => `
+    <div class="ai-criterion ${c.status}">
+      <span class="criterion-icon">${statusIcon[c.status] || '❓'}</span>
+      <div>
+        <span class="criterion-label">${escHtml(c.label)}</span>
+        <span class="criterion-text">${escHtml(c.comment)}</span>
+      </div>
+    </div>`).join('');
+
+  // ── Spelling errors ──
+  const spellBlock = document.getElementById('aiSpellingBlock');
+  const spellList  = document.getElementById('aiSpellingList');
+  const spErrors   = result.spellingErrors || [];
+  if (spErrors.length > 0) {
+    spellList.innerHTML = spErrors.map(e => `
+      <div class="ai-error-row">
+        <div class="err-original">❌ You wrote: "<span class="wrong-word">${escHtml(e.wrongWord)}</span>" — in context: <em>${escHtml(e.context)}</em></div>
+        <div class="err-corrected">✅ Correct spelling: "<span class="right-word">${escHtml(e.correctWord)}</span>"</div>
+        <div class="err-explanation">📖 ${escHtml(e.explanation)}</div>
+      </div>`).join('');
+    spellBlock.style.display = 'block';
+  } else {
+    spellBlock.innerHTML = '';
+    spellBlock.style.display = 'none';
+    // Show "no errors" note inside criteria area
+    const noSpellNote = document.createElement('div');
+    noSpellNote.style.cssText = 'font-size:.82rem;color:rgba(255,255,255,.5);margin-top:.4rem';
+    noSpellNote.textContent = '🔤 Spelling: No spelling errors found — well done!';
+    document.getElementById('aiCriteria').after(noSpellNote);
+  }
+
+  // ── Grammar / redaction errors ──
+  const gramBlock = document.getElementById('aiGrammarBlock');
+  const gramList  = document.getElementById('aiGrammarList');
+  const grErrors  = result.grammarErrors || [];
+  if (grErrors.length > 0) {
+    gramList.innerHTML = grErrors.map(e => `
+      <div class="ai-error-row">
+        <div class="err-original">❌ <strong>${escHtml(e.errorType)}</strong> — You wrote: <em>"${escHtml(e.wrongPhrase)}"</em></div>
+        <div class="err-corrected">✅ Corrected: <span class="right-word">"${escHtml(e.correctedPhrase)}"</span></div>
+        <div class="err-explanation">📖 ${escHtml(e.explanation)}</div>
+      </div>`).join('');
+    gramBlock.style.display = 'block';
+  } else {
+    gramBlock.style.display = 'none';
+    const noGramNote = document.createElement('div');
+    noGramNote.style.cssText = 'font-size:.82rem;color:rgba(255,255,255,.5);margin-top:.4rem';
+    noGramNote.textContent = '✏️ Grammar: No grammar errors found — excellent work!';
+    document.getElementById('aiCriteria').after(noGramNote);
+  }
+
+  // ── Corrected version ──
+  const corrBlock = document.getElementById('aiCorrectedBlock');
+  const corrText  = document.getElementById('aiCorrectedText');
+  if (result.correctedVersion && result.correctedVersion.trim()) {
+    corrText.textContent = result.correctedVersion;
+    corrBlock.style.display = 'block';
+  } else {
+    corrBlock.style.display = 'none';
+  }
+
+  // ── Model example ──
+  const exBlock = document.getElementById('aiExampleBlock');
+  const exText  = document.getElementById('aiExampleText');
+  const exNote  = document.getElementById('aiExampleNote');
+  if (result.modelExample && result.modelExample.trim()) {
+    exText.textContent = result.modelExample;
+    exNote.textContent = result.modelExampleNote || '';
+    exBlock.style.display = 'block';
+  } else {
+    exBlock.style.display = 'none';
+  }
+
+  // ── Overall comment ──
+  document.getElementById('aiOverallComment').textContent = result.overallComment || '';
+
+  document.getElementById('aiResult').classList.add('show');
+
+  // Smooth scroll to result
+  setTimeout(() => {
+    document.getElementById('aiResult').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 150);
+}
+
+function escHtml(str) {
+  if (!str) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function showAiError(msg) {
+  document.getElementById('aiErrorMsg').textContent = msg;
+  document.getElementById('aiError').classList.add('show');
+  document.getElementById('aiLoading').classList.remove('show');
+  document.getElementById('aiCheckBtn').disabled = false;
+}
+
+function resetAiChecker() {
+  document.getElementById('aiResult').classList.remove('show');
+  document.getElementById('aiError').classList.remove('show');
+  document.getElementById('aiCheckBtn').disabled = false;
+  // Remove any "no errors" notes added dynamically
+  document.querySelectorAll('#aiCriteria ~ div').forEach(el => el.remove());
+}
+// ─── END AI WRITING CHECKER ────────────────────────────────
+
+
+</script>
+</body>
+</html>
